@@ -338,9 +338,13 @@ class ReadOnlySignalCollector:
         self._deep_hidden = None
 
         with torch.no_grad():
-            out = self.model(input_ids=input_ids, use_cache=False)
-            pos_idx = torch.tensor(self._active_positions, dtype=torch.long, device=out.logits.device)
-            ckpt_logits = out.logits[0, pos_idx, :].float()  # [M, V]
+            pos_idx = torch.tensor(self._active_positions, dtype=torch.long, device=input_ids.device)
+            try:
+                out = self.model(input_ids=input_ids, use_cache=False, logits_to_keep=pos_idx)
+                ckpt_logits = out.logits[0].float()  # [M, V]
+            except TypeError:
+                out = self.model(input_ids=input_ids, use_cache=False)
+                ckpt_logits = out.logits[0, pos_idx, :].float()  # [M, V]
             log_probs = torch.log_softmax(ckpt_logits, dim=-1)
             probs = torch.exp(log_probs)
             out_entropy = (-(probs * log_probs).sum(dim=-1)).cpu().tolist()

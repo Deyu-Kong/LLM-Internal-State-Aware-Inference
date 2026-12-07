@@ -154,9 +154,13 @@ def main() -> None:
                 torch.cuda.synchronize()
                 t0 = time.perf_counter()
                 with torch.no_grad():
-                    ref_out = model(input_ids=input_tensor, use_cache=False)
                     pos_idx = torch.tensor(abs_positions, dtype=torch.long, device="cuda:0")
-                    ref_logits = ref_out.logits[0, pos_idx, :].float()
+                    try:
+                        ref_out = model(input_ids=input_tensor, use_cache=False, logits_to_keep=pos_idx)
+                        ref_logits = ref_out.logits[0].float()
+                    except TypeError:
+                        ref_out = model(input_ids=input_tensor, use_cache=False)
+                        ref_logits = ref_out.logits[0, pos_idx, :].float()
                 torch.cuda.synchronize()
                 base_times.append(time.perf_counter() - t0)
 
