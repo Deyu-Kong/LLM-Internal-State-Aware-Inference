@@ -53,9 +53,8 @@ def load_model_and_tokenizer(model_path: str):
     cfg = AutoConfig.from_pretrained(model_path, trust_remote_code=False)
     model_type = getattr(cfg, "model_type", "")
     kwargs = {
-        "torch_dtype": torch.bfloat16,
+        "dtype": torch.bfloat16,
         "attn_implementation": "sdpa",
-        "device_map": "cuda:0",
         "trust_remote_code": False,
     }
     if model_type in ("qwen3_5", "gemma4"):
@@ -64,6 +63,7 @@ def load_model_and_tokenizer(model_path: str):
         model = AutoModelForImageTextToText.from_pretrained(model_path, **kwargs)
     else:
         model = AutoModelForCausalLM.from_pretrained(model_path, **kwargs)
+    model = model.to("cuda:0")
     model.eval()
     return model, tokenizer
 
@@ -145,8 +145,12 @@ def main() -> None:
 
             input_tensor = torch.tensor([full_ids], dtype=torch.long, device="cuda:0")
 
-            # Optional zero-perturbation + overhead audit on first N traces
+            # Optional zero-perturbation + overhead audit on first N traces (with 1 warmup pass on first trace)
             if zero_perturb_checked < args.zero_perturb_samples:
+                if zero_perturb_checked == 0:
+                    with torch.no_grad():
+                        _ = model(input_ids=input_tensor[:, : min(64, input_tensor.shape[1])], use_cache=False)
+                    torch.cuda.synchronize()
                 torch.cuda.synchronize()
                 t0 = time.perf_counter()
                 with torch.no_grad():

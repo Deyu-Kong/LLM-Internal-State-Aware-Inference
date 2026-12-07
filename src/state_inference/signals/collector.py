@@ -343,7 +343,7 @@ class ReadOnlySignalCollector:
             ckpt_logits = out.logits[0, pos_idx, :].float()  # [M, V]
             log_probs = torch.log_softmax(ckpt_logits, dim=-1)
             probs = torch.exp(log_probs)
-            out_entropy = -(probs * log_probs).sum(dim=-1).cpu().tolist()
+            out_entropy = (-(probs * log_probs).sum(dim=-1)).cpu().tolist()
             top1_prob = probs.max(dim=-1).values.cpu().tolist()
 
         per_ckpt: list[dict[str, float]] = []
