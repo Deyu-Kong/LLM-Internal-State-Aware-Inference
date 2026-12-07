@@ -1,0 +1,120 @@
+{
+  "schema_version": 1,
+  "created_at": "2026-12-07T13:11:12.104333+00:00",
+  "sources": {
+    "gsm8k_train": {
+      "repo": "openai/gsm8k",
+      "sha": "740312add88f",
+      "path": "main/train-00000-of-00001.parquet",
+      "format": "parquet",
+      "raw_rows": 7473,
+      "sha256": "ea82612ea9582142387730c793eb67d3b12849002bc0b7fa6f8efafa7351419d"
+    },
+    "gsm8k_test": {
+      "repo": "openai/gsm8k",
+      "sha": "740312add88f",
+      "path": "main/test-00000-of-00001.parquet",
+      "format": "parquet",
+      "raw_rows": 1319,
+      "sha256": "ee7b8da9e381df27b9e3f7758a159ab2bdaa4dbaa910546cbbc47e0cb44e4f59"
+    },
+    "math500": {
+      "repo": "HuggingFaceH4/MATH-500",
+      "sha": "6e4ed1a2a79a",
+      "path": "test.jsonl",
+      "format": "jsonl",
+      "raw_rows": 500,
+      "sha256": "35dc41080a3680858b27fa7e0533d2d547825316fc5dafe5d316f4ccc5a06132"
+    },
+    "math_train": {
+      "repo": "DigitalLearningGmbH/MATH-lighteval",
+      "sha": "0530c78699ea",
+      "path": "data/train-00000-of-00001.parquet",
+      "format": "parquet",
+      "raw_rows": 7500,
+      "sha256": "eca6e667f4305dd5e5ba09b4fd55e7f3174a0fbe361cdfd4c44758b593a76933"
+    },
+    "aime24": {
+      "repo": "Maxwell-Jia/AIME_2024",
+      "sha": "8d88b2876a82",
+      "path": "aime_2024_problems.parquet",
+      "format": "parquet",
+      "raw_rows": 30,
+      "sha256": "3cb34696a75837f848ea16f15a42f4130be655d5995e8cd24efcc54f4e6e1524"
+    },
+    "aime25": {
+      "repo": "math-ai/aime25",
+      "sha": "563bb8404243",
+      "path": "test.jsonl",
+      "format": "jsonl",
+      "raw_rows": 30,
+      "sha256": "b4e273c02d3e7fe1b74b59eae768fc8230bfb0f79539890cb56f4361caac0331"
+    },
+    "humaneval": {
+      "repo": "openai/openai_humaneval",
+      "sha": "7dce6050a7d6",
+      "path": "openai_humaneval/test-00000-of-00001.parquet",
+      "format": "parquet",
+      "raw_rows": 164,
+      "sha256": "2f2871a15fbc95b6c683043359f4ed8e144c5a1c4f24f25f66bc51f598dfcfb6"
+    }
+  },
+  "audit": {
+    "seed": 42,
+    "calibration_fraction": 0.3,
+    "cross_split_overlap": 0,
+    "quarantined_counts": {
+      "gsm8k_train_test_overlap": 0,
+      "math_train_test_overlap": 0,
+      "math_train_no_boxed": 4
+    },
+    "counts": {
+      "train": 350,
+      "calibration": 150,
+      "test_gsm8k": 1319,
+      "test_math500": 500,
+      "test_aime": 60,
+      "test_humaneval": 164,
+      "preflight_20": 20
+    },
+    "train_by_dataset": {
+      "gsm8k": 140,
+      "math_train": 210
+    },
+    "calibration_by_dataset": {
+      "gsm8k": 60,
+      "math_train": 90
+    },
+    "test_gsm8k_core_eval": 200
+  },
+  "files": {
+    "train.jsonl": {
+      "count": 350,
+      "sha256": "0eac40342a78030863651fd4b93cb15594bb2064f0a7501685065b7f924528e8"
+    },
+    "calibration.jsonl": {
+      "count": 150,
+      "sha256": "ce1433036d9cbeef1f1d9bcf76daaa1862699f5d26bb3d4ffcbf7e45e4416838"
+    },
+    "test_gsm8k.jsonl": {
+      "count": 1319,
+      "sha256": "fe32ca21ed4fd4b2178984ff104ef2a82311f995795f67e505f663b5e8386b09"
+    },
+    "test_math500.jsonl": {
+      "count": 500,
+      "sha256": "39f66de41dc6c6ee562a51309f224208e13f3435ce971b771700c109e405571b"
+    },
+    "test_aime.jsonl": {
+      "count": 60,
+      "sha256": "d0ba8e20f6aacf2d0e00252f0e92ccd3213c9828de7a646f9d5f0dad7592c6eb"
+    },
+    "test_humaneval.jsonl": {
+      "count": 164,
+      "sha256": "b10cab4e3304e3c35f32fd29a0e9f2f8eb277fc224b503fa3f8c1f333bd25f29"
+    },
+    "preflight_20.jsonl": {
+      "count": 20,
+      "sha256": "1333c0f8a2c92e41e8b3a807a2f8698161eb54104af9d4dc07f64967abffd4d4"
+    }
+  }
+}
