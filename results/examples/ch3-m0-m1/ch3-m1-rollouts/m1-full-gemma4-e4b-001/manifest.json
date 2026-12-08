@@ -1,0 +1,70 @@
+{
+  "schema_version": 1,
+  "experiment_id": "m1-full-gemma4-e4b-001",
+  "started_at": "2026-12-07T13:44:26.742395+00:00",
+  "finished_at": "2026-12-07T14:28:19.130071+00:00",
+  "gpu": {
+    "physical_index": 1,
+    "uuid": "GPU-57936391-3548-4e9b-3a76-171251751d17",
+    "name": "NVIDIA RTX A6000",
+    "driver": "535.129.03",
+    "memory_used_mib": 19616,
+    "memory_free_mib": 29060
+  },
+  "git": {
+    "commit": "ce7a56ad826212cac727d38b2f84a87090c4221a",
+    "dirty": true
+  },
+  "environment": {
+    "python": "3.11.9",
+    "platform": "Linux-5.4.0-42-generic-x86_64-with-glibc2.31",
+    "machine": "x86_64",
+    "processor": "x86_64",
+    "packages": {
+      "state-inference": null,
+      "PyYAML": "6.0.1",
+      "torch": "2.10.0",
+      "transformers": "5.5.3",
+      "peft": "0.10.0",
+      "datasets": "2.19.0",
+      "vllm": "0.19.0"
+    },
+    "cuda_version": null,
+    "gpu_information": null,
+    "gpu_status": "not_inspected_cpu_only_smoke"
+  },
+  "args": {
+    "experiment_id": "m1-full-gemma4-e4b-001",
+    "input_jsonl": null,
+    "jobs": [
+      "train:data/ch3/train.jsonl:2:0:0",
+      "calibration:data/ch3/calibration.jsonl:2:0:0",
+      "test_gsm8k:data/ch3/test_gsm8k.jsonl:1:1:0",
+      "test_math500:data/ch3/test_math500.jsonl:1:0:0",
+      "test_aime:data/ch3/test_aime.jsonl:4:0:0",
+      "test_humaneval:data/ch3/test_humaneval.jsonl:1:0:1"
+    ],
+    "output_dir": "results/runs/ch3-m1-rollouts",
+    "gpu": 1,
+    "allow_any_gpu": false,
+    "min_free_mib": 24000,
+    "model": "/data1/kdy/LLMs/gemma-4-E4B-it",
+    "model_family": "gemma4",
+    "limit": null,
+    "core_eval_only": false,
+    "num_samples": 1,
+    "temperature": 0.6,
+    "top_p": 0.95,
+    "top_k": 20,
+    "presence_penalty": 0.0,
+    "max_tokens": 8192,
+    "max_model_len": 10240,
+    "gpu_memory_utilization": 0.48,
+    "enforce_eager": false,
+    "seed": 42,
+    "checkpoint_stride": 128,
+    "max_checkpoints": 16,
+    "probe_max_tokens": 48,
+    "skip_checkpoint_probe": false
+  }
+}

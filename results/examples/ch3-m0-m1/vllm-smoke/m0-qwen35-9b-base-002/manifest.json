@@ -1,0 +1,49 @@
+{
+  "schema_version": 1,
+  "experiment_id": "m0-qwen35-9b-base-002",
+  "started_at": "2026-12-07T12:44:45.763652+00:00",
+  "finished_at": "2026-12-07T12:52:08.656534+00:00",
+  "gpu": {
+    "physical_index": 0,
+    "uuid": "GPU-56488a1d-fbbe-af5f-56e4-23f6f983d9b0",
+    "name": "NVIDIA RTX A6000",
+    "driver": "535.129.03",
+    "memory_used_mib": 5100,
+    "memory_free_mib": 43576
+  },
+  "git": {
+    "commit": "ce7a56ad826212cac727d38b2f84a87090c4221a",
+    "dirty": true
+  },
+  "environment": {
+    "python": "3.11.9",
+    "platform": "Linux-5.4.0-42-generic-x86_64-with-glibc2.31",
+    "machine": "x86_64",
+    "processor": "x86_64",
+    "packages": {
+      "state-inference": null,
+      "PyYAML": "6.0.1",
+      "torch": "2.10.0",
+      "transformers": "5.5.3",
+      "peft": "0.10.0",
+      "datasets": "2.19.0",
+      "vllm": "0.19.0"
+    },
+    "cuda_version": null,
+    "gpu_information": null,
+    "gpu_status": "not_inspected_cpu_only_smoke"
+  },
+  "args": {
+    "experiment_id": "m0-qwen35-9b-base-002",
+    "output_dir": "results/runs/vllm-smoke",
+    "gpu": 0,
+    "allow_any_gpu": false,
+    "min_free_mib": 28000,
+    "model": "/data1/kdy/LLMs/Qwen3.5-9B",
+    "speculator": null,
+    "num_speculative_tokens": 4,
+    "max_tokens": 64,
+    "gpu_memory_utilization": 0.55,
+    "max_model_len": 2048
+  }
+}

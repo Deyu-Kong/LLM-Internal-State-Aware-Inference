@@ -1,0 +1,264 @@
+{
+  "status": "success",
+  "experiment_id": "m1-full-qwen35-9b-001",
+  "model": "/data1/kdy/LLMs/Qwen3.5-9B",
+  "model_family": "qwen3",
+  "gpu": {
+    "physical_index": 0,
+    "uuid": "GPU-56488a1d-fbbe-af5f-56e4-23f6f983d9b0",
+    "name": "NVIDIA RTX A6000",
+    "driver": "535.129.03",
+    "memory_used_mib": 5100,
+    "memory_free_mib": 43576
+  },
+  "load_seconds": 78.6,
+  "jobs": [
+    {
+      "job_name": "train",
+      "input_jsonl": "data/ch3/train.jsonl",
+      "num_questions": 350,
+      "num_samples": 2,
+      "num_traces": 700,
+      "rollout_seconds": 4664.48,
+      "probe_seconds": 1179.13,
+      "total_generated_tokens": 3679062,
+      "rollout_tokens_per_second": 788.74,
+      "math_summary": {
+        "traces": 700,
+        "mixed_correct_incorrect_questions": 51,
+        "end_tag_rate": 0.7314,
+        "parse_rate": 0.7286,
+        "accuracy": 0.6814,
+        "mean_thinking_tokens": 4898.3,
+        "median_thinking_tokens": 5066.5,
+        "max_thinking_tokens": 8193,
+        "by_dataset": {
+          "gsm8k": {
+            "traces": 280,
+            "end_tag_rate": 0.8464,
+            "parse_rate": 0.8464,
+            "accuracy": 0.825,
+            "mean_thinking_tokens": 4167.6
+          },
+          "math_train": {
+            "traces": 420,
+            "end_tag_rate": 0.6548,
+            "parse_rate": 0.65,
+            "accuracy": 0.5857,
+            "mean_thinking_tokens": 5385.3
+          }
+        }
+      },
+      "checkpoint_summary": {
+        "labeled_traces": 700,
+        "total_checkpoints": 10248,
+        "y_red_self_positive_rate": 0.5986,
+        "y_red_safe_positive_rate": 0.5743,
+        "correct_converged_traces": 471,
+        "erroneous_converged_traces": 18,
+        "mean_redundant_token_ratio_when_converged": 0.8275
+      }
+    },
+    {
+      "job_name": "calibration",
+      "input_jsonl": "data/ch3/calibration.jsonl",
+      "num_questions": 150,
+      "num_samples": 2,
+      "num_traces": 300,
+      "rollout_seconds": 2673.6,
+      "probe_seconds": 512.47,
+      "total_generated_tokens": 1586368,
+      "rollout_tokens_per_second": 593.34,
+      "math_summary": {
+        "traces": 300,
+        "mixed_correct_incorrect_questions": 26,
+        "end_tag_rate": 0.6967,
+        "parse_rate": 0.6933,
+        "accuracy": 0.62,
+        "mean_thinking_tokens": 4972.0,
+        "median_thinking_tokens": 5065.5,
+        "max_thinking_tokens": 8192,
+        "by_dataset": {
+          "gsm8k": {
+            "traces": 120,
+            "end_tag_rate": 0.8333,
+            "parse_rate": 0.8333,
+            "accuracy": 0.75,
+            "mean_thinking_tokens": 4287.1
+          },
+          "math_train": {
+            "traces": 180,
+            "end_tag_rate": 0.6056,
+            "parse_rate": 0.6,
+            "accuracy": 0.5333,
+            "mean_thinking_tokens": 5428.5
+          }
+        }
+      },
+      "checkpoint_summary": {
+        "labeled_traces": 300,
+        "total_checkpoints": 4377,
+        "y_red_self_positive_rate": 0.5474,
+        "y_red_safe_positive_rate": 0.5152,
+        "correct_converged_traces": 185,
+        "erroneous_converged_traces": 12,
+        "mean_redundant_token_ratio_when_converged": 0.8093
+      }
+    },
+    {
+      "job_name": "test_gsm8k",
+      "input_jsonl": "data/ch3/test_gsm8k.jsonl",
+      "num_questions": 200,
+      "num_samples": 1,
+      "num_traces": 200,
+      "rollout_seconds": 1324.98,
+      "probe_seconds": 292.34,
+      "total_generated_tokens": 886927,
+      "rollout_tokens_per_second": 669.39,
+      "math_summary": {
+        "traces": 200,
+        "mixed_correct_incorrect_questions": 0,
+        "end_tag_rate": 0.84,
+        "parse_rate": 0.835,
+        "accuracy": 0.795,
+        "mean_thinking_tokens": 4108.7,
+        "median_thinking_tokens": 3973.5,
+        "max_thinking_tokens": 8193,
+        "by_dataset": {
+          "gsm8k": {
+            "traces": 200,
+            "end_tag_rate": 0.84,
+            "parse_rate": 0.835,
+            "accuracy": 0.795,
+            "mean_thinking_tokens": 4108.7
+          }
+        }
+      },
+      "checkpoint_summary": {
+        "labeled_traces": 200,
+        "total_checkpoints": 2804,
+        "y_red_self_positive_rate": 0.6894,
+        "y_red_safe_positive_rate": 0.6762,
+        "correct_converged_traces": 159,
+        "erroneous_converged_traces": 4,
+        "mean_redundant_token_ratio_when_converged": 0.7937
+      }
+    },
+    {
+      "job_name": "test_math500",
+      "input_jsonl": "data/ch3/test_math500.jsonl",
+      "num_questions": 500,
+      "num_samples": 1,
+      "num_traces": 500,
+      "rollout_seconds": 5148.42,
+      "probe_seconds": 962.66,
+      "total_generated_tokens": 3121377,
+      "rollout_tokens_per_second": 606.28,
+      "math_summary": {
+        "traces": 500,
+        "mixed_correct_incorrect_questions": 0,
+        "end_tag_rate": 0.604,
+        "parse_rate": 0.604,
+        "accuracy": 0.524,
+        "mean_thinking_tokens": 5862.7,
+        "median_thinking_tokens": 6715.0,
+        "max_thinking_tokens": 8193,
+        "by_dataset": {
+          "math500": {
+            "traces": 500,
+            "end_tag_rate": 0.604,
+            "parse_rate": 0.604,
+            "accuracy": 0.524,
+            "mean_thinking_tokens": 5862.7
+          }
+        }
+      },
+      "checkpoint_summary": {
+        "labeled_traces": 500,
+        "total_checkpoints": 7656,
+        "y_red_self_positive_rate": 0.4585,
+        "y_red_safe_positive_rate": 0.4312,
+        "correct_converged_traces": 254,
+        "erroneous_converged_traces": 15,
+        "mean_redundant_token_ratio_when_converged": 0.8298
+      }
+    },
+    {
+      "job_name": "test_aime",
+      "input_jsonl": "data/ch3/test_aime.jsonl",
+      "num_questions": 60,
+      "num_samples": 4,
+      "num_traces": 240,
+      "rollout_seconds": 3080.47,
+      "probe_seconds": 596.38,
+      "total_generated_tokens": 1954480,
+      "rollout_tokens_per_second": 634.48,
+      "math_summary": {
+        "traces": 240,
+        "mixed_correct_incorrect_questions": 8,
+        "end_tag_rate": 0.0542,
+        "parse_rate": 0.0542,
+        "accuracy": 0.0375,
+        "mean_thinking_tokens": 8090.7,
+        "median_thinking_tokens": 8192.0,
+        "max_thinking_tokens": 8193,
+        "by_dataset": {
+          "aime24": {
+            "traces": 120,
+            "end_tag_rate": 0.0583,
+            "parse_rate": 0.0583,
+            "accuracy": 0.0417,
+            "mean_thinking_tokens": 8094.8
+          },
+          "aime25": {
+            "traces": 120,
+            "end_tag_rate": 0.05,
+            "parse_rate": 0.05,
+            "accuracy": 0.0333,
+            "mean_thinking_tokens": 8086.6
+          }
+        }
+      },
+      "checkpoint_summary": {
+        "labeled_traces": 240,
+        "total_checkpoints": 3840,
+        "y_red_self_positive_rate": 0.0284,
+        "y_red_safe_positive_rate": 0.0284,
+        "correct_converged_traces": 9,
+        "erroneous_converged_traces": 0,
+        "mean_redundant_token_ratio_when_converged": 0.7232
+      }
+    },
+    {
+      "job_name": "test_humaneval",
+      "input_jsonl": "data/ch3/test_humaneval.jsonl",
+      "num_questions": 164,
+      "num_samples": 1,
+      "num_traces": 164,
+      "rollout_seconds": 284.41,
+      "probe_seconds": 0.0,
+      "total_generated_tokens": 198688,
+      "rollout_tokens_per_second": 698.6,
+      "math_summary": {
+        "traces": 0,
+        "mixed_correct_incorrect_questions": 0,
+        "end_tag_rate": 0.0,
+        "parse_rate": 0.0,
+        "accuracy": 0.0,
+        "mean_thinking_tokens": 0.0,
+        "median_thinking_tokens": 0.0,
+        "max_thinking_tokens": 0,
+        "by_dataset": {}
+      },
+      "checkpoint_summary": {
+        "labeled_traces": 0,
+        "total_checkpoints": 0,
+        "y_red_self_positive_rate": 0.0,
+        "y_red_safe_positive_rate": 0.0,
+        "correct_converged_traces": 0,
+        "erroneous_converged_traces": 0,
+        "mean_redundant_token_ratio_when_converged": 0.0
+      }
+    }
+  ]
+}

@@ -1,0 +1,77 @@
+{
+  "status": "success",
+  "experiment_id": "m1-preflight20-gemma4-e4b-002",
+  "model": "/data1/kdy/LLMs/gemma-4-E4B-it",
+  "model_family": "gemma4",
+  "gpu": {
+    "physical_index": 1,
+    "uuid": "GPU-57936391-3548-4e9b-3a76-171251751d17",
+    "name": "NVIDIA RTX A6000",
+    "driver": "535.129.03",
+    "memory_used_mib": 19616,
+    "memory_free_mib": 29060
+  },
+  "load_seconds": 132.94,
+  "jobs": [
+    {
+      "job_name": "default",
+      "input_jsonl": "data/ch3/preflight_20.jsonl",
+      "num_questions": 20,
+      "num_samples": 1,
+      "num_traces": 20,
+      "rollout_seconds": 116.3,
+      "probe_seconds": 1.68,
+      "total_generated_tokens": 42279,
+      "rollout_tokens_per_second": 363.53,
+      "math_summary": {
+        "traces": 20,
+        "mixed_correct_incorrect_questions": 0,
+        "end_tag_rate": 1.0,
+        "parse_rate": 1.0,
+        "accuracy": 0.85,
+        "mean_thinking_tokens": 1352.2,
+        "median_thinking_tokens": 960.5,
+        "max_thinking_tokens": 4435,
+        "by_dataset": {
+          "aime24": {
+            "traces": 2,
+            "end_tag_rate": 1.0,
+            "parse_rate": 1.0,
+            "accuracy": 0.5,
+            "mean_thinking_tokens": 3280.0
+          },
+          "aime25": {
+            "traces": 2,
+            "end_tag_rate": 1.0,
+            "parse_rate": 1.0,
+            "accuracy": 1.0,
+            "mean_thinking_tokens": 2492.0
+          },
+          "gsm8k": {
+            "traces": 6,
+            "end_tag_rate": 1.0,
+            "parse_rate": 1.0,
+            "accuracy": 0.8333,
+            "mean_thinking_tokens": 584.5
+          },
+          "math500": {
+            "traces": 10,
+            "end_tag_rate": 1.0,
+            "parse_rate": 1.0,
+            "accuracy": 0.9,
+            "mean_thinking_tokens": 1199.4
+          }
+        }
+      },
+      "checkpoint_summary": {
+        "labeled_traces": 20,
+        "total_checkpoints": 180,
+        "y_red_self_positive_rate": 0.3667,
+        "y_red_safe_positive_rate": 0.3278,
+        "correct_converged_traces": 17,
+        "erroneous_converged_traces": 2,
+        "mean_redundant_token_ratio_when_converged": 0.2521
+      }
+    }
+  ]
+}

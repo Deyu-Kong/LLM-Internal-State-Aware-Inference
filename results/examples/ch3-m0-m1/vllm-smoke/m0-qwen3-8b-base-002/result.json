@@ -1,0 +1,30 @@
+{
+  "status": "success",
+  "gpu": {
+    "physical_index": 0,
+    "uuid": "GPU-56488a1d-fbbe-af5f-56e4-23f6f983d9b0",
+    "name": "NVIDIA RTX A6000",
+    "driver": "535.129.03",
+    "memory_used_mib": 5100,
+    "memory_free_mib": 43576
+  },
+  "model": "/data1/kdy/LLMs/Qwen3-8B",
+  "speculator": null,
+  "num_speculative_tokens": 0,
+  "load_seconds": 112.37,
+  "generate_seconds": 3.681,
+  "total_output_tokens": 128,
+  "tokens_per_second": 34.77,
+  "outputs": [
+    {
+      "prompt": "Solve step by step and give the final integer answer: What is 17 * 24 - 18?",
+      "num_tokens": 64,
+      "text": " Let's break it down.\n\nOkay, so I need to solve 17 multiplied by 24 and then subtract 18 from the result. Let me think about how to approach this step by step. First, I should handle the multiplication part, right? 17 times 24. Hmm,"
+    },
+    {
+      "prompt": "Solve step by step and give the final integer answer: A store sells 3 pens for $12. How much do 11 pens cost?",
+      "num_tokens": 64,
+      "text": " To solve this problem, we need to determine the cost of 11 pens given that 3 pens cost $12. Let's break this down step by step.\n\nFirst, we find the cost of one pen. Since 3 pens cost $12, we divide the total cost by the number of pens"
+    }
+  ]
+}

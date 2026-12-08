@@ -1,0 +1,69 @@
+{
+  "status": "success",
+  "experiment_id": "m1-preflight20-qwen35-9b-001",
+  "model": "/data1/kdy/LLMs/Qwen3.5-9B",
+  "model_family": "qwen3",
+  "gpu": {
+    "physical_index": 0,
+    "uuid": "GPU-56488a1d-fbbe-af5f-56e4-23f6f983d9b0",
+    "name": "NVIDIA RTX A6000",
+    "driver": "535.129.03",
+    "memory_used_mib": 5100,
+    "memory_free_mib": 43576
+  },
+  "num_questions": 20,
+  "num_traces": 20,
+  "load_seconds": 125.8,
+  "rollout_seconds": 125.41,
+  "probe_seconds": 22.44,
+  "total_generated_tokens": 69233,
+  "rollout_tokens_per_second": 552.07,
+  "math_summary": {
+    "traces": 20,
+    "end_tag_rate": 0.25,
+    "parse_rate": 1.0,
+    "accuracy": 0.4,
+    "mean_thinking_tokens": 3354.4,
+    "median_thinking_tokens": 4096.0,
+    "max_thinking_tokens": 4096,
+    "by_dataset": {
+      "aime24": {
+        "traces": 2,
+        "end_tag_rate": 0.0,
+        "parse_rate": 1.0,
+        "accuracy": 0.0,
+        "mean_thinking_tokens": 4096.0
+      },
+      "aime25": {
+        "traces": 2,
+        "end_tag_rate": 0.0,
+        "parse_rate": 1.0,
+        "accuracy": 0.0,
+        "mean_thinking_tokens": 4095.0
+      },
+      "gsm8k": {
+        "traces": 6,
+        "end_tag_rate": 0.5,
+        "parse_rate": 1.0,
+        "accuracy": 0.6667,
+        "mean_thinking_tokens": 2534.0
+      },
+      "math500": {
+        "traces": 10,
+        "end_tag_rate": 0.2,
+        "parse_rate": 1.0,
+        "accuracy": 0.4,
+        "mean_thinking_tokens": 3550.2
+      }
+    }
+  },
+  "checkpoint_summary": {
+    "labeled_traces": 20,
+    "total_checkpoints": 287,
+    "y_red_self_positive_rate": 0.2544,
+    "y_red_safe_positive_rate": 0.2544,
+    "correct_converged_traces": 7,
+    "erroneous_converged_traces": 0,
+    "mean_redundant_token_ratio_when_converged": 0.8412
+  }
+}

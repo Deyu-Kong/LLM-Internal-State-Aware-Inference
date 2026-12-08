@@ -1,0 +1,36 @@
+{
+  "status": "success",
+  "experiment_id": "m1-sig-gemma4-e4b-test_aime-002",
+  "model": "/data1/kdy/LLMs/gemma-4-E4B-it",
+  "model_family": "gemma4",
+  "gpu": {
+    "physical_index": 1,
+    "uuid": "GPU-57936391-3548-4e9b-3a76-171251751d17",
+    "name": "NVIDIA RTX A6000",
+    "driver": "535.129.03",
+    "memory_used_mib": 19616,
+    "memory_free_mib": 29060
+  },
+  "full_attn_layers": [
+    5,
+    11,
+    17,
+    23,
+    29,
+    35,
+    41
+  ],
+  "load_seconds": 28.22,
+  "extract_seconds": 235.07,
+  "traces_processed": 240,
+  "traces_skipped_overlength": 0,
+  "checkpoints_extracted": 3743,
+  "zero_perturbation_audit": {
+    "checked_traces": 1,
+    "max_abs_logits_diff": 0.0,
+    "passed": true,
+    "mean_baseline_forward_s": 0.3989,
+    "mean_collector_forward_s": 0.7715,
+    "relative_latency_overhead_rho_T": 0.9344
+  }
+}

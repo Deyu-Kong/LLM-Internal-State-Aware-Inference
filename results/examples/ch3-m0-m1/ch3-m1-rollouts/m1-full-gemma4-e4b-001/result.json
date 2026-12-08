@@ -1,0 +1,264 @@
+{
+  "status": "success",
+  "experiment_id": "m1-full-gemma4-e4b-001",
+  "model": "/data1/kdy/LLMs/gemma-4-E4B-it",
+  "model_family": "gemma4",
+  "gpu": {
+    "physical_index": 1,
+    "uuid": "GPU-57936391-3548-4e9b-3a76-171251751d17",
+    "name": "NVIDIA RTX A6000",
+    "driver": "535.129.03",
+    "memory_used_mib": 19616,
+    "memory_free_mib": 29060
+  },
+  "load_seconds": 105.07,
+  "jobs": [
+    {
+      "job_name": "train",
+      "input_jsonl": "data/ch3/train.jsonl",
+      "num_questions": 350,
+      "num_samples": 2,
+      "num_traces": 700,
+      "rollout_seconds": 428.71,
+      "probe_seconds": 88.94,
+      "total_generated_tokens": 1093273,
+      "rollout_tokens_per_second": 2550.16,
+      "math_summary": {
+        "traces": 700,
+        "mixed_correct_incorrect_questions": 17,
+        "end_tag_rate": 0.9914,
+        "parse_rate": 0.9914,
+        "accuracy": 0.8757,
+        "mean_thinking_tokens": 1012.6,
+        "median_thinking_tokens": 617.5,
+        "max_thinking_tokens": 8189,
+        "by_dataset": {
+          "gsm8k": {
+            "traces": 280,
+            "end_tag_rate": 1.0,
+            "parse_rate": 1.0,
+            "accuracy": 0.8821,
+            "mean_thinking_tokens": 553.9
+          },
+          "math_train": {
+            "traces": 420,
+            "end_tag_rate": 0.9857,
+            "parse_rate": 0.9857,
+            "accuracy": 0.8714,
+            "mean_thinking_tokens": 1318.4
+          }
+        }
+      },
+      "checkpoint_summary": {
+        "labeled_traces": 700,
+        "total_checkpoints": 4848,
+        "y_red_self_positive_rate": 0.4757,
+        "y_red_safe_positive_rate": 0.4299,
+        "correct_converged_traces": 589,
+        "erroneous_converged_traces": 60,
+        "mean_redundant_token_ratio_when_converged": 0.3354
+      }
+    },
+    {
+      "job_name": "calibration",
+      "input_jsonl": "data/ch3/calibration.jsonl",
+      "num_questions": 150,
+      "num_samples": 2,
+      "num_traces": 300,
+      "rollout_seconds": 269.1,
+      "probe_seconds": 44.11,
+      "total_generated_tokens": 527275,
+      "rollout_tokens_per_second": 1959.37,
+      "math_summary": {
+        "traces": 300,
+        "mixed_correct_incorrect_questions": 15,
+        "end_tag_rate": 0.99,
+        "parse_rate": 0.99,
+        "accuracy": 0.8233,
+        "mean_thinking_tokens": 1181.1,
+        "median_thinking_tokens": 623.5,
+        "max_thinking_tokens": 8189,
+        "by_dataset": {
+          "gsm8k": {
+            "traces": 120,
+            "end_tag_rate": 1.0,
+            "parse_rate": 1.0,
+            "accuracy": 0.825,
+            "mean_thinking_tokens": 576.8
+          },
+          "math_train": {
+            "traces": 180,
+            "end_tag_rate": 0.9833,
+            "parse_rate": 0.9833,
+            "accuracy": 0.8222,
+            "mean_thinking_tokens": 1584.0
+          }
+        }
+      },
+      "checkpoint_summary": {
+        "labeled_traces": 300,
+        "total_checkpoints": 2187,
+        "y_red_self_positive_rate": 0.4486,
+        "y_red_safe_positive_rate": 0.3859,
+        "correct_converged_traces": 235,
+        "erroneous_converged_traces": 38,
+        "mean_redundant_token_ratio_when_converged": 0.337
+      }
+    },
+    {
+      "job_name": "test_gsm8k",
+      "input_jsonl": "data/ch3/test_gsm8k.jsonl",
+      "num_questions": 200,
+      "num_samples": 1,
+      "num_traces": 200,
+      "rollout_seconds": 76.27,
+      "probe_seconds": 14.01,
+      "total_generated_tokens": 190932,
+      "rollout_tokens_per_second": 2503.34,
+      "math_summary": {
+        "traces": 200,
+        "mixed_correct_incorrect_questions": 0,
+        "end_tag_rate": 1.0,
+        "parse_rate": 1.0,
+        "accuracy": 0.855,
+        "mean_thinking_tokens": 551.0,
+        "median_thinking_tokens": 516.5,
+        "max_thinking_tokens": 2125,
+        "by_dataset": {
+          "gsm8k": {
+            "traces": 200,
+            "end_tag_rate": 1.0,
+            "parse_rate": 1.0,
+            "accuracy": 0.855,
+            "mean_thinking_tokens": 551.0
+          }
+        }
+      },
+      "checkpoint_summary": {
+        "labeled_traces": 200,
+        "total_checkpoints": 959,
+        "y_red_self_positive_rate": 0.5474,
+        "y_red_safe_positive_rate": 0.4682,
+        "correct_converged_traces": 164,
+        "erroneous_converged_traces": 26,
+        "mean_redundant_token_ratio_when_converged": 0.3068
+      }
+    },
+    {
+      "job_name": "test_math500",
+      "input_jsonl": "data/ch3/test_math500.jsonl",
+      "num_questions": 500,
+      "num_samples": 1,
+      "num_traces": 500,
+      "rollout_seconds": 515.51,
+      "probe_seconds": 96.39,
+      "total_generated_tokens": 1113060,
+      "rollout_tokens_per_second": 2159.13,
+      "math_summary": {
+        "traces": 500,
+        "mixed_correct_incorrect_questions": 0,
+        "end_tag_rate": 0.99,
+        "parse_rate": 0.99,
+        "accuracy": 0.866,
+        "mean_thinking_tokens": 1511.5,
+        "median_thinking_tokens": 967.0,
+        "max_thinking_tokens": 8189,
+        "by_dataset": {
+          "math500": {
+            "traces": 500,
+            "end_tag_rate": 0.99,
+            "parse_rate": 0.99,
+            "accuracy": 0.866,
+            "mean_thinking_tokens": 1511.5
+          }
+        }
+      },
+      "checkpoint_summary": {
+        "labeled_traces": 500,
+        "total_checkpoints": 4651,
+        "y_red_self_positive_rate": 0.4399,
+        "y_red_safe_positive_rate": 0.4003,
+        "correct_converged_traces": 418,
+        "erroneous_converged_traces": 40,
+        "mean_redundant_token_ratio_when_converged": 0.3653
+      }
+    },
+    {
+      "job_name": "test_aime",
+      "input_jsonl": "data/ch3/test_aime.jsonl",
+      "num_questions": 60,
+      "num_samples": 4,
+      "num_traces": 240,
+      "rollout_seconds": 712.88,
+      "probe_seconds": 128.76,
+      "total_generated_tokens": 1331529,
+      "rollout_tokens_per_second": 1867.83,
+      "math_summary": {
+        "traces": 240,
+        "mixed_correct_incorrect_questions": 16,
+        "end_tag_rate": 0.875,
+        "parse_rate": 0.875,
+        "accuracy": 0.4917,
+        "mean_thinking_tokens": 4469.5,
+        "median_thinking_tokens": 4247.5,
+        "max_thinking_tokens": 8189,
+        "by_dataset": {
+          "aime24": {
+            "traces": 120,
+            "end_tag_rate": 0.9083,
+            "parse_rate": 0.9083,
+            "accuracy": 0.5417,
+            "mean_thinking_tokens": 4390.9
+          },
+          "aime25": {
+            "traces": 120,
+            "end_tag_rate": 0.8417,
+            "parse_rate": 0.8417,
+            "accuracy": 0.4417,
+            "mean_thinking_tokens": 4548.0
+          }
+        }
+      },
+      "checkpoint_summary": {
+        "labeled_traces": 240,
+        "total_checkpoints": 3743,
+        "y_red_self_positive_rate": 0.1884,
+        "y_red_safe_positive_rate": 0.1293,
+        "correct_converged_traces": 117,
+        "erroneous_converged_traces": 67,
+        "mean_redundant_token_ratio_when_converged": 0.1724
+      }
+    },
+    {
+      "job_name": "test_humaneval",
+      "input_jsonl": "data/ch3/test_humaneval.jsonl",
+      "num_questions": 164,
+      "num_samples": 1,
+      "num_traces": 164,
+      "rollout_seconds": 114.77,
+      "probe_seconds": 0.0,
+      "total_generated_tokens": 219413,
+      "rollout_tokens_per_second": 1911.75,
+      "math_summary": {
+        "traces": 0,
+        "mixed_correct_incorrect_questions": 0,
+        "end_tag_rate": 0.0,
+        "parse_rate": 0.0,
+        "accuracy": 0.0,
+        "mean_thinking_tokens": 0.0,
+        "median_thinking_tokens": 0.0,
+        "max_thinking_tokens": 0,
+        "by_dataset": {}
+      },
+      "checkpoint_summary": {
+        "labeled_traces": 0,
+        "total_checkpoints": 0,
+        "y_red_self_positive_rate": 0.0,
+        "y_red_safe_positive_rate": 0.0,
+        "correct_converged_traces": 0,
+        "erroneous_converged_traces": 0,
+        "mean_redundant_token_ratio_when_converged": 0.0
+      }
+    }
+  ]
+}
