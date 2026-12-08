@@ -1,0 +1,37 @@
+{
+  "status": "success",
+  "experiment_id": "m1-sig-qwen35-9b-test_math500-002",
+  "model": "/data1/kdy/LLMs/Qwen3.5-9B",
+  "model_family": "qwen3",
+  "gpu": {
+    "physical_index": 0,
+    "uuid": "GPU-56488a1d-fbbe-af5f-56e4-23f6f983d9b0",
+    "name": "NVIDIA RTX A6000",
+    "driver": "535.129.03",
+    "memory_used_mib": 5100,
+    "memory_free_mib": 43576
+  },
+  "full_attn_layers": [
+    3,
+    7,
+    11,
+    15,
+    19,
+    23,
+    27,
+    31
+  ],
+  "load_seconds": 17.12,
+  "extract_seconds": 1265.41,
+  "traces_processed": 500,
+  "traces_skipped_overlength": 0,
+  "checkpoints_extracted": 7656,
+  "zero_perturbation_audit": {
+    "checked_traces": 1,
+    "max_abs_logits_diff": 0.0,
+    "passed": true,
+    "mean_baseline_forward_s": 1.8262,
+    "mean_collector_forward_s": 2.3263,
+    "relative_latency_overhead_rho_T": 0.2738
+  }
+}

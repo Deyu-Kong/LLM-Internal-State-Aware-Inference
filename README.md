@@ -60,4 +60,4 @@ PRM800K 小子集训练架构、标签过滤、资源边界与运行命令见 [�
 
 扩展原题、独立校准/测试与固定预算数据规模对照的结果见 [扩展实验报告](reports/prm800k_expanded.md)。
 
-第 3 章 M0（vLLM 0.19 + EAGLE-3 / Qwen3.5 冒烟）与 M1（Qwen3.5-9B / Gemma-4-E4B 全量长思考轨迹、零扰动信号采集与通道一四信号消融）的阶段性实测结果见 [第 3 章 M0/M1 实验报告](reports/ch3_m0_m1_progress.md)，轻量原始摘要归档于 `results/examples/ch3-m0-m1/`。
+第 3 章 M0（vLLM 0.19 + EAGLE-3 / Qwen3.5 冒烟）与 M1（Exp-1A 通道一四信号消融 18 张表 + Exp-1B 参数匹配 Hidden-State 基线、通道二旁路隔离主动 KV 探针及双门控融合）的完整实测结果见 [第 3 章 M0/M1 实验报告](reports/ch3_m0_m1_progress.md)，全部 64 个轻量原始摘要归档于 `results/examples/ch3-m0-m1/`。

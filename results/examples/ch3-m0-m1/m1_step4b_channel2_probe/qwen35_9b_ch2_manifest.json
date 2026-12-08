@@ -1,0 +1,70 @@
+{
+  "schema_version": 1,
+  "experiment_id": "m1-4b-ch2-qwen35-002",
+  "started_at": "2026-12-08T02:34:42.051952+00:00",
+  "finished_at": "2026-12-08T03:25:35.962748+00:00",
+  "gpu": {
+    "physical_index": 2,
+    "uuid": "GPU-8ed8fdd7-cd60-7271-c8e8-1684f55cd9ea",
+    "name": "NVIDIA RTX A6000",
+    "driver": "535.129.03",
+    "memory_used_mib": 9414,
+    "memory_free_mib": 39262
+  },
+  "git": {
+    "commit": "ce7a56ad826212cac727d38b2f84a87090c4221a",
+    "dirty": true
+  },
+  "environment": {
+    "python": "3.11.9",
+    "platform": "Linux-5.4.0-42-generic-x86_64-with-glibc2.31",
+    "machine": "x86_64",
+    "processor": "x86_64",
+    "packages": {
+      "state-inference": null,
+      "PyYAML": "6.0.1",
+      "torch": "2.10.0",
+      "transformers": "5.5.3",
+      "peft": "0.10.0",
+      "datasets": "2.19.0",
+      "vllm": "0.19.0"
+    },
+    "cuda_version": null,
+    "gpu_information": null,
+    "gpu_status": "not_inspected_cpu_only_smoke"
+  },
+  "args": {
+    "experiment_id": "m1-4b-ch2-qwen35-002",
+    "model": "/data1/kdy/LLMs/Qwen3.5-9B",
+    "model_family": "qwen3",
+    "train_rollout_dir": "results/runs/ch3-m1-rollouts/m1-full-qwen35-9b-001/train",
+    "cal_rollout_dir": "results/runs/ch3-m1-rollouts/m1-full-qwen35-9b-001/calibration",
+    "train_sig_dir": "results/runs/ch3-m1-signals/m1-sig-qwen35-9b-train-001",
+    "cal_sig_dir": "results/runs/ch3-m1-signals/m1-sig-qwen35-9b-calibration-001",
+    "test_specs": [
+      "test_gsm8k:results/runs/ch3-m1-rollouts/m1-full-qwen35-9b-001/test_gsm8k:results/runs/ch3-m1-signals/m1-sig-qwen35-9b-test_gsm8k-001:1",
+      "test_math500:results/runs/ch3-m1-rollouts/m1-full-qwen35-9b-001/test_math500:results/runs/ch3-m1-signals/m1-sig-qwen35-9b-test_math500-002:1",
+      "test_aime:results/runs/ch3-m1-rollouts/m1-full-qwen35-9b-001/test_aime:results/runs/ch3-m1-signals/m1-sig-qwen35-9b-test_aime-001:0"
+    ],
+    "gpu": 2,
+    "allow_any_gpu": true,
+    "min_free_mib": 32000,
+    "rank": 8,
+    "alpha": 16.0,
+    "epochs": 3,
+    "grad_accum": 8,
+    "lr": 0.0002,
+    "weight_decay": 0.01,
+    "max_seq_len": 6144,
+    "test_max_seq_len": 9216,
+    "completed_only_train": true,
+    "cache_kv_cpu": true,
+    "eval_from_dir": null,
+    "seeds": [
+      42,
+      43,
+      44
+    ],
+    "output_dir": "results/runs/ch3-m1-step4b"
+  }
+}

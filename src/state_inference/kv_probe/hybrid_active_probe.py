@@ -74,6 +74,16 @@ class FrozenFullAttnKV:
             cache.update(k, v, l_idx)
         return cache
 
+    def to(self, device: torch.device | str) -> "FrozenFullAttnKV":
+        """Copy frozen full-attention K/V tensors to target device (e.g. CPU RAM cache <-> GPU)."""
+        return FrozenFullAttnKV(
+            kv_by_layer={
+                l_idx: (k.to(device, non_blocking=True), v.to(device, non_blocking=True))
+                for l_idx, (k, v) in self.kv_by_layer.items()
+            },
+            seq_len=self.seq_len,
+        )
+
 
 def build_probe_attention_mask(
     seq_len: int,

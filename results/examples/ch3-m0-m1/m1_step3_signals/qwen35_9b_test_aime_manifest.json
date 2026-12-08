@@ -1,0 +1,50 @@
+{
+  "schema_version": 1,
+  "experiment_id": "m1-sig-qwen35-9b-test_aime-001",
+  "started_at": "2026-12-08T01:53:50.851235+00:00",
+  "finished_at": "2026-12-08T02:13:40.827647+00:00",
+  "gpu": {
+    "physical_index": 1,
+    "uuid": "GPU-57936391-3548-4e9b-3a76-171251751d17",
+    "name": "NVIDIA RTX A6000",
+    "driver": "535.129.03",
+    "memory_used_mib": 19616,
+    "memory_free_mib": 29060
+  },
+  "git": {
+    "commit": "ce7a56ad826212cac727d38b2f84a87090c4221a",
+    "dirty": true
+  },
+  "environment": {
+    "python": "3.11.9",
+    "platform": "Linux-5.4.0-42-generic-x86_64-with-glibc2.31",
+    "machine": "x86_64",
+    "processor": "x86_64",
+    "packages": {
+      "state-inference": null,
+      "PyYAML": "6.0.1",
+      "torch": "2.10.0",
+      "transformers": "5.5.3",
+      "peft": "0.10.0",
+      "datasets": "2.19.0",
+      "vllm": "0.19.0"
+    },
+    "cuda_version": null,
+    "gpu_information": null,
+    "gpu_status": "not_inspected_cpu_only_smoke"
+  },
+  "args": {
+    "experiment_id": "m1-sig-qwen35-9b-test_aime-001",
+    "rollout_dir": "results/runs/ch3-m1-rollouts/m1-full-qwen35-9b-001/test_aime",
+    "output_dir": "results/runs/ch3-m1-signals",
+    "gpu": 1,
+    "allow_any_gpu": false,
+    "min_free_mib": 25000,
+    "model": "/data1/kdy/LLMs/Qwen3.5-9B",
+    "model_family": "qwen3",
+    "limit": null,
+    "max_seq_len": 9216,
+    "save_hidden_states": true,
+    "zero_perturb_samples": 1
+  }
+}

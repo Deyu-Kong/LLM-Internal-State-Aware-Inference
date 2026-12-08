@@ -1,0 +1,69 @@
+{
+  "experiment_id": "m1-4b-hidden-gemma4-test_gsm8k-y_red_safe-001",
+  "created_at": "2026-12-08T02:08:43.135064+00:00",
+  "target": "y_red_safe",
+  "completed_only": true,
+  "in_dim": 2560,
+  "hidden_dim": 422,
+  "trainable_params": 1112999,
+  "split_sizes": {
+    "train": 4752,
+    "cal": 2139,
+    "test": 959,
+    "train_pos_rate": 0.4386,
+    "test_pos_rate": 0.4682
+  },
+  "mean_auroc": 0.7883,
+  "std_auroc": 0.0052,
+  "mean_brier_cal": 0.1876,
+  "per_seed": [
+    {
+      "seed": 42,
+      "best_cal_loss": 0.6574,
+      "auroc": 0.7888,
+      "auroc_95ci": [
+        0.7619,
+        0.8172
+      ],
+      "auprc": 0.7745,
+      "within_trace_auroc": 0.8936,
+      "within_trace_groups": 135,
+      "within_root_auroc": 0.8936,
+      "within_root_groups": 135,
+      "brier_cal": 0.1876,
+      "ece_cal": 0.0421
+    },
+    {
+      "seed": 43,
+      "best_cal_loss": 0.6769,
+      "auroc": 0.7817,
+      "auroc_95ci": [
+        0.7548,
+        0.8079
+      ],
+      "auprc": 0.772,
+      "within_trace_auroc": 0.8849,
+      "within_trace_groups": 135,
+      "within_root_auroc": 0.8849,
+      "within_root_groups": 135,
+      "brier_cal": 0.1905,
+      "ece_cal": 0.0488
+    },
+    {
+      "seed": 44,
+      "best_cal_loss": 0.6621,
+      "auroc": 0.7945,
+      "auroc_95ci": [
+        0.7644,
+        0.8221
+      ],
+      "auprc": 0.7784,
+      "within_trace_auroc": 0.8993,
+      "within_trace_groups": 135,
+      "within_root_auroc": 0.8993,
+      "within_root_groups": 135,
+      "brier_cal": 0.1847,
+      "ece_cal": 0.0351
+    }
+  ]
+}

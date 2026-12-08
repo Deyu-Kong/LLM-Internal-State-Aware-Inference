@@ -14,6 +14,7 @@ from __future__ import annotations
 import argparse
 from collections import defaultdict
 from datetime import datetime, timezone
+import gc
 import json
 import math
 import os
@@ -60,7 +61,10 @@ def parse_args() -> argparse.Namespace:
     p.add_argument("--lr", type=float, default=2e-4)
     p.add_argument("--weight-decay", type=float, default=1e-2)
     p.add_argument("--max-seq-len", type=int, default=6144)
+    p.add_argument("--test-max-seq-len", type=int, default=9216)
     p.add_argument("--completed-only-train", action="store_true")
+    p.add_argument("--cache-kv-cpu", action="store_true", help="Pre-cache frozen train/cal full-attn KV in CPU RAM once")
+    p.add_argument("--eval-from-dir", default=None, help="Load trained seed_{seed}_probe.pt checkpoints from this dir and skip training")
     p.add_argument("--seeds", type=int, nargs="+", default=[42, 43, 44])
     p.add_argument("--output-dir", default="results/runs/ch3-m1-step4b")
     return p.parse_args()
@@ -234,14 +238,36 @@ def eval_scores(meta_rows: list[dict], scores: np.ndarray, probs_cal: np.ndarray
 
 
 @torch.no_grad()
-def predict_items(probe: HybridActiveKVProbe, items: list[dict]) -> tuple[np.ndarray, list[dict]]:
+def precache_kv_on_cpu(probe: HybridActiveKVProbe, items: list[dict], label: str) -> list:
+    probe.eval()
+    cached = []
+    t0 = time.perf_counter()
+    for i, it in enumerate(items, 1):
+        inp = torch.tensor([it["input_ids"]], dtype=torch.long, device="cuda:0")
+        fkv_cpu = probe.capture_full_attn_kv(inp).to("cpu")
+        cached.append(fkv_cpu)
+        if i % 50 == 0 or i == len(items):
+            print(f"  [KV pre-cache {label}] {i}/{len(items)} traces ({time.perf_counter() - t0:.1f}s)", flush=True)
+    return cached
+
+
+@torch.no_grad()
+def predict_items(
+    probe: HybridActiveKVProbe,
+    items: list[dict],
+    cached_kvs: list | None = None,
+) -> tuple[np.ndarray, list[dict]]:
     probe.eval()
     all_logits = []
     meta = []
-    for it in items:
-        inp = torch.tensor([it["input_ids"]], dtype=torch.long, device="cuda:0")
-        fkv = probe.capture_full_attn_kv(inp)
+    for i, it in enumerate(items):
+        if cached_kvs is not None:
+            fkv = cached_kvs[i].to("cuda:0")
+        else:
+            inp = torch.tensor([it["input_ids"]], dtype=torch.long, device="cuda:0")
+            fkv = probe.capture_full_attn_kv(inp)
         logits = probe.forward_from_kv(fkv, it["prefix_lens"]).cpu().numpy()
+        del fkv
         all_logits.append(logits)
         for pos, yc, yr, ys in zip(it["thinking_positions"], it["y_corr"], it["y_red_self"], it["y_red_safe"]):
             meta.append(
@@ -256,6 +282,43 @@ def predict_items(probe: HybridActiveKVProbe, items: list[dict]) -> tuple[np.nda
                 }
             )
     return np.concatenate(all_logits, axis=0), meta
+
+
+@torch.no_grad()
+def predict_items_multi_seed(
+    probe: HybridActiveKVProbe,
+    items: list[dict],
+    seed_states: dict[int, dict[str, torch.Tensor]],
+    label: str,
+) -> tuple[dict[int, np.ndarray], list[dict]]:
+    """Capture each test trace's frozen KV ONCE on GPU and score all seeds in-place."""
+    probe.eval()
+    per_seed_chunks: dict[int, list[np.ndarray]] = {s: [] for s in seed_states}
+    meta = []
+    t0 = time.perf_counter()
+    for i, it in enumerate(items, 1):
+        inp = torch.tensor([it["input_ids"]], dtype=torch.long, device="cuda:0")
+        fkv = probe.capture_full_attn_kv(inp)
+        for s, st in seed_states.items():
+            probe.load_state_dict_trainable(st)
+            logits = probe.forward_from_kv(fkv, it["prefix_lens"]).cpu().numpy()
+            per_seed_chunks[s].append(logits)
+        del fkv
+        for pos, yc, yr, ys in zip(it["thinking_positions"], it["y_corr"], it["y_red_self"], it["y_red_safe"]):
+            meta.append(
+                {
+                    "sample_id": it["sample_id"],
+                    "root_id": it["root_id"],
+                    "trace_idx": it["trace_idx"],
+                    "thinking_token_pos": pos,
+                    "y_corr": yc,
+                    "y_red_self": yr,
+                    "y_red_safe": ys,
+                }
+            )
+        if i % 50 == 0 or i == len(items):
+            print(f"  [Test eval {label}] {i}/{len(items)} traces ({time.perf_counter() - t0:.1f}s)", flush=True)
+    return {s: np.concatenate(chunks, axis=0) for s, chunks in per_seed_chunks.items()}, meta
 
 
 def fit_plan_c_channel1_probs(
@@ -421,7 +484,7 @@ def main() -> None:
         name, rdir, sdir, comp = raw.split(":")
         t_items = build_trace_items(
             Path(rdir), tokenizer, args.model_family,
-            max_seq_len=args.max_seq_len, completed_only=(comp == "1"),
+            max_seq_len=args.test_max_seq_len, completed_only=(comp == "1"),
         )
         test_suites.append(
             {
@@ -461,7 +524,16 @@ def main() -> None:
     pos_weight = torch.tensor([n_neg / n_pos], dtype=torch.float32, device="cuda:0")
     criterion = nn.BCEWithLogitsLoss(pos_weight=pos_weight)
 
+    train_kvs = None
+    cal_kvs = None
+    if args.cache_kv_cpu:
+        if not args.eval_from_dir:
+            train_kvs = precache_kv_on_cpu(probe, train_items, "train")
+        cal_kvs = precache_kv_on_cpu(probe, cal_items, "cal")
+
     seed_results = []
+    best_states: dict[int, dict[str, torch.Tensor]] = {}
+    platt_params: dict[int, tuple[float, float]] = {}
     per_test_seed_probs: dict[str, list[np.ndarray]] = defaultdict(list)
     per_test_meta: dict[str, list[dict]] = {}
     cal_seed_probs: list[np.ndarray] = []
@@ -469,71 +541,83 @@ def main() -> None:
 
     t_train_all0 = time.perf_counter()
     for seed in args.seeds:
-        print(f"=== [Channel 2] Training seed={seed} ({len(train_items)} train traces, {n_trainable:,} params) ===", flush=True)
-        reset_probe_parameters(probe, seed)
-        opt = torch.optim.AdamW(probe.trainable_parameters(), lr=args.lr, weight_decay=args.weight_decay)
-        total_steps = max(1, (len(train_items) * args.epochs + args.grad_accum - 1) // args.grad_accum)
-        sched = torch.optim.lr_scheduler.CosineAnnealingLR(opt, T_max=total_steps)
-
-        rng = random.Random(seed)
-        best_cal_loss = math.inf
-        best_state = None
-        best_cal_logits = None
-
-        for ep in range(args.epochs):
-            order = list(range(len(train_items)))
-            rng.shuffle(order)
-            probe.head.train()
-            opt.zero_grad()
-            ep_loss = 0.0
-            for step_i, idx in enumerate(order, 1):
-                it = train_items[idx]
-                inp = torch.tensor([it["input_ids"]], dtype=torch.long, device="cuda:0")
-                fkv = probe.capture_full_attn_kv(inp)
-                logits = probe.forward_from_kv(fkv, it["prefix_lens"])
-                targets = torch.tensor(it["y_corr"], dtype=torch.float32, device="cuda:0")
-                loss = criterion(logits, targets) / args.grad_accum
-                loss.backward()
-                ep_loss += float(loss.item()) * args.grad_accum
-                if step_i % args.grad_accum == 0 or step_i == len(order):
-                    torch.nn.utils.clip_grad_norm_(probe.trainable_parameters(), 1.0)
-                    opt.step()
-                    sched.step()
-                    opt.zero_grad()
-
-            cal_logits, cal_meta = predict_items(probe, cal_items)
-            cal_y = np.array([r["y_corr"] for r in cal_meta], dtype=np.int64)
+        if args.eval_from_dir:
+            ckpt_path = Path(args.eval_from_dir) / f"seed_{seed}_probe.pt"
+            print(f"=== [Channel 2] Evaluating saved checkpoint {ckpt_path} ===", flush=True)
+            best_state = torch.load(ckpt_path, map_location="cpu", weights_only=True)
+            probe.load_state_dict_trainable(best_state)
+            best_cal_logits, cal_meta_ref = predict_items(probe, cal_items, cached_kvs=cal_kvs)
+            cal_y_tmp = np.array([r["y_corr"] for r in cal_meta_ref], dtype=np.int64)
             with torch.no_grad():
-                cal_loss = float(
+                best_cal_loss = float(
                     criterion(
-                        torch.tensor(cal_logits, dtype=torch.float32, device="cuda:0"),
-                        torch.tensor(cal_y, dtype=torch.float32, device="cuda:0"),
+                        torch.tensor(best_cal_logits, dtype=torch.float32, device="cuda:0"),
+                        torch.tensor(cal_y_tmp, dtype=torch.float32, device="cuda:0"),
                     ).item()
                 )
-            cal_auc = float(roc_auc_score(cal_y, cal_logits)) if len(set(cal_y.tolist())) == 2 else 0.0
-            print(f"  seed={seed} epoch={ep + 1}/{args.epochs} train_loss={ep_loss/len(order):.4f} cal_loss={cal_loss:.4f} cal_auroc={cal_auc:.4f}", flush=True)
-            if cal_loss < best_cal_loss:
-                best_cal_loss = cal_loss
-                best_state = probe.state_dict_trainable()
-                best_cal_logits = cal_logits
-                cal_meta_ref = cal_meta
+        else:
+            print(f"=== [Channel 2] Training seed={seed} ({len(train_items)} train traces, {n_trainable:,} params) ===", flush=True)
+            reset_probe_parameters(probe, seed)
+            opt = torch.optim.AdamW(probe.trainable_parameters(), lr=args.lr, weight_decay=args.weight_decay)
+            total_steps = max(1, (len(train_items) * args.epochs + args.grad_accum - 1) // args.grad_accum)
+            sched = torch.optim.lr_scheduler.CosineAnnealingLR(opt, T_max=total_steps)
 
-        probe.load_state_dict_trainable(best_state)
-        torch.save(best_state, run_dir / f"seed_{seed}_probe.pt")
+            rng = random.Random(seed)
+            best_cal_loss = math.inf
+            best_state = None
+            best_cal_logits = None
 
+            for ep in range(args.epochs):
+                order = list(range(len(train_items)))
+                rng.shuffle(order)
+                probe.head.train()
+                opt.zero_grad()
+                ep_loss = 0.0
+                for step_i, idx in enumerate(order, 1):
+                    it = train_items[idx]
+                    if train_kvs is not None:
+                        fkv = train_kvs[idx].to("cuda:0")
+                    else:
+                        inp = torch.tensor([it["input_ids"]], dtype=torch.long, device="cuda:0")
+                        fkv = probe.capture_full_attn_kv(inp)
+                    logits = probe.forward_from_kv(fkv, it["prefix_lens"])
+                    targets = torch.tensor(it["y_corr"], dtype=torch.float32, device="cuda:0")
+                    loss = criterion(logits, targets) / args.grad_accum
+                    loss.backward()
+                    del fkv
+                    ep_loss += float(loss.item()) * args.grad_accum
+                    if step_i % args.grad_accum == 0 or step_i == len(order):
+                        torch.nn.utils.clip_grad_norm_(probe.trainable_parameters(), 1.0)
+                        opt.step()
+                        sched.step()
+                        opt.zero_grad()
+
+                cal_logits, cal_meta = predict_items(probe, cal_items, cached_kvs=cal_kvs)
+                cal_y = np.array([r["y_corr"] for r in cal_meta], dtype=np.int64)
+                with torch.no_grad():
+                    cal_loss = float(
+                        criterion(
+                            torch.tensor(cal_logits, dtype=torch.float32, device="cuda:0"),
+                            torch.tensor(cal_y, dtype=torch.float32, device="cuda:0"),
+                        ).item()
+                    )
+                cal_auc = float(roc_auc_score(cal_y, cal_logits)) if len(set(cal_y.tolist())) == 2 else 0.0
+                print(f"  seed={seed} epoch={ep + 1}/{args.epochs} train_loss={ep_loss/len(order):.4f} cal_loss={cal_loss:.4f} cal_auroc={cal_auc:.4f}", flush=True)
+                if cal_loss < best_cal_loss:
+                    best_cal_loss = cal_loss
+                    best_state = probe.state_dict_trainable()
+                    best_cal_logits = cal_logits
+                    cal_meta_ref = cal_meta
+
+            probe.load_state_dict_trainable(best_state)
+            torch.save(best_state, run_dir / f"seed_{seed}_probe.pt")
+
+        best_states[seed] = best_state
         cal_y = np.array([r["y_corr"] for r in cal_meta_ref], dtype=np.int64)
         slope, intercept = fit_positive_platt(best_cal_logits, cal_y)
+        platt_params[seed] = (slope, intercept)
         cal_probs = sigmoid(slope * best_cal_logits + intercept)
         cal_seed_probs.append(cal_probs)
-
-        seed_test_metrics = {}
-        for ts in test_suites:
-            te_logits, te_meta = predict_items(probe, ts["items"])
-            te_y = np.array([r["y_corr"] for r in te_meta], dtype=np.int64)
-            te_probs = sigmoid(slope * te_logits + intercept)
-            per_test_seed_probs[ts["name"]].append(te_probs)
-            per_test_meta[ts["name"]] = te_meta
-            seed_test_metrics[ts["name"]] = eval_scores(te_meta, te_logits, te_probs, te_y, seed=seed)
 
         seed_results.append(
             {
@@ -542,10 +626,30 @@ def main() -> None:
                 "platt_slope": round(slope, 4),
                 "platt_intercept": round(intercept, 4),
                 "cal_metrics": eval_scores(cal_meta_ref, best_cal_logits, cal_probs, cal_y, seed=seed),
-                "test_metrics": seed_test_metrics,
+                "test_metrics": {},
             }
         )
 
+    # Free CPU KV cache before running single-pass multi-seed test evaluation
+    if train_kvs is not None or cal_kvs is not None:
+        del train_kvs, cal_kvs
+        gc.collect()
+
+    for ts in test_suites:
+        tname = ts["name"]
+        seed_logits_map, te_meta = predict_items_multi_seed(probe, ts["items"], best_states, tname)
+        te_y = np.array([r["y_corr"] for r in te_meta], dtype=np.int64)
+        per_test_meta[tname] = te_meta
+        for s_rec in seed_results:
+            seed = s_rec["seed"]
+            slope, intercept = platt_params[seed]
+            te_logits = seed_logits_map[seed]
+            te_probs = sigmoid(slope * te_logits + intercept)
+            per_test_seed_probs[tname].append(te_probs)
+            s_rec["test_metrics"][tname] = eval_scores(te_meta, te_logits, te_probs, te_y, seed=seed)
+
+    # Load last seed's trained weights for post-training zero-perturbation audit and latency measurement
+    probe.load_state_dict_trainable(best_states[args.seeds[-1]])
     train_seconds = time.perf_counter() - t_train_all0
 
     # Post-training bit-exact zero-perturbation audit (with trained NON-ZERO LoRA attached!)

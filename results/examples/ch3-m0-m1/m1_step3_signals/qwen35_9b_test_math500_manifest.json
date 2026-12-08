@@ -1,0 +1,50 @@
+{
+  "schema_version": 1,
+  "experiment_id": "m1-sig-qwen35-9b-test_math500-002",
+  "started_at": "2026-12-08T02:26:21.392339+00:00",
+  "finished_at": "2026-12-08T02:47:45.823617+00:00",
+  "gpu": {
+    "physical_index": 0,
+    "uuid": "GPU-56488a1d-fbbe-af5f-56e4-23f6f983d9b0",
+    "name": "NVIDIA RTX A6000",
+    "driver": "535.129.03",
+    "memory_used_mib": 5100,
+    "memory_free_mib": 43576
+  },
+  "git": {
+    "commit": "ce7a56ad826212cac727d38b2f84a87090c4221a",
+    "dirty": true
+  },
+  "environment": {
+    "python": "3.11.9",
+    "platform": "Linux-5.4.0-42-generic-x86_64-with-glibc2.31",
+    "machine": "x86_64",
+    "processor": "x86_64",
+    "packages": {
+      "state-inference": null,
+      "PyYAML": "6.0.1",
+      "torch": "2.10.0",
+      "transformers": "5.5.3",
+      "peft": "0.10.0",
+      "datasets": "2.19.0",
+      "vllm": "0.19.0"
+    },
+    "cuda_version": null,
+    "gpu_information": null,
+    "gpu_status": "not_inspected_cpu_only_smoke"
+  },
+  "args": {
+    "experiment_id": "m1-sig-qwen35-9b-test_math500-002",
+    "rollout_dir": "results/runs/ch3-m1-rollouts/m1-full-qwen35-9b-001/test_math500",
+    "output_dir": "results/runs/ch3-m1-signals",
+    "gpu": 0,
+    "allow_any_gpu": false,
+    "min_free_mib": 35000,
+    "model": "/data1/kdy/LLMs/Qwen3.5-9B",
+    "model_family": "qwen3",
+    "limit": null,
+    "max_seq_len": 9216,
+    "save_hidden_states": true,
+    "zero_perturb_samples": 1
+  }
+}

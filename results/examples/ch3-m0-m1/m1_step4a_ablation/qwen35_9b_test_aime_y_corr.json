@@ -1,0 +1,507 @@
+{
+  "experiment_id": "m1-abl-qwen35-9b-test_aime-y_corr-001",
+  "created_at": "2026-12-08T02:19:41.143759+00:00",
+  "target": "y_corr",
+  "completed_only": false,
+  "full_attn_layers": [
+    3,
+    7,
+    11,
+    15,
+    19,
+    23,
+    27,
+    31
+  ],
+  "split_sizes": {
+    "train_ckpts": 10216,
+    "cal_ckpts": 4377,
+    "test_ckpts": 3840,
+    "train_pos_rate": 0.6543,
+    "test_pos_rate": 0.0375
+  },
+  "models": {
+    "rule_free_ch1": {
+      "auroc": 0.5242,
+      "auroc_95ci": [
+        0.4516,
+        0.5763
+      ],
+      "auprc": 0.0378,
+      "within_trace_auroc": null,
+      "within_trace_groups": 0,
+      "within_root_auroc": 0.5123,
+      "within_root_groups": 8,
+      "brier_cal": 0.4771,
+      "ece_cal": 0.6635
+    },
+    "logistic::baseline_length_pos": {
+      "num_features": 4,
+      "auroc": 0.9568,
+      "auroc_95ci": [
+        0.9331,
+        0.987
+      ],
+      "auprc": 0.6013,
+      "within_trace_auroc": null,
+      "within_trace_groups": 0,
+      "within_root_auroc": 0.9782,
+      "within_root_groups": 8,
+      "brier_cal": 0.0531,
+      "ece_cal": 0.139
+    },
+    "logistic::baseline_output_entropy": {
+      "num_features": 2,
+      "auroc": 0.5661,
+      "auroc_95ci": [
+        0.5124,
+        0.6145
+      ],
+      "auprc": 0.0496,
+      "within_trace_auroc": null,
+      "within_trace_groups": 0,
+      "within_root_auroc": 0.5397,
+      "within_root_groups": 8,
+      "brier_cal": 0.3366,
+      "ece_cal": 0.5483
+    },
+    "logistic::baseline_len_plus_out_ent": {
+      "num_features": 4,
+      "auroc": 0.9777,
+      "auroc_95ci": [
+        0.9523,
+        0.9969
+      ],
+      "auprc": 0.808,
+      "within_trace_auroc": null,
+      "within_trace_groups": 0,
+      "within_root_auroc": 0.979,
+      "within_root_groups": 8,
+      "brier_cal": 0.0687,
+      "ece_cal": 0.1865
+    },
+    "logistic::ch1_all_4_signals": {
+      "num_features": 80,
+      "auroc": 0.7965,
+      "auroc_95ci": [
+        0.7233,
+        0.8625
+      ],
+      "auprc": 0.1603,
+      "within_trace_auroc": null,
+      "within_trace_groups": 0,
+      "within_root_auroc": 0.6375,
+      "within_root_groups": 8,
+      "brier_cal": 0.097,
+      "ece_cal": 0.2092
+    },
+    "logistic::ch1_no_attn_entropy": {
+      "num_features": 56,
+      "auroc": 0.7902,
+      "auroc_95ci": [
+        0.7268,
+        0.8484
+      ],
+      "auprc": 0.1607,
+      "within_trace_auroc": null,
+      "within_trace_groups": 0,
+      "within_root_auroc": 0.641,
+      "within_root_groups": 8,
+      "brier_cal": 0.1063,
+      "ece_cal": 0.2301
+    },
+    "logistic::ch1_no_kv_norm": {
+      "num_features": 48,
+      "auroc": 0.724,
+      "auroc_95ci": [
+        0.6545,
+        0.7979
+      ],
+      "auprc": 0.0962,
+      "within_trace_auroc": null,
+      "within_trace_groups": 0,
+      "within_root_auroc": 0.6309,
+      "within_root_groups": 8,
+      "brier_cal": 0.1847,
+      "ece_cal": 0.3607
+    },
+    "logistic::ch1_no_drift": {
+      "num_features": 64,
+      "auroc": 0.7567,
+      "auroc_95ci": [
+        0.6812,
+        0.826
+      ],
+      "auprc": 0.1378,
+      "within_trace_auroc": null,
+      "within_trace_groups": 0,
+      "within_root_auroc": 0.5985,
+      "within_root_groups": 8,
+      "brier_cal": 0.1066,
+      "ece_cal": 0.227
+    },
+    "logistic::ch1_no_cache_sim": {
+      "num_features": 72,
+      "auroc": 0.7795,
+      "auroc_95ci": [
+        0.6944,
+        0.8589
+      ],
+      "auprc": 0.1412,
+      "within_trace_auroc": null,
+      "within_trace_groups": 0,
+      "within_root_auroc": 0.6304,
+      "within_root_groups": 8,
+      "brier_cal": 0.102,
+      "ece_cal": 0.2175
+    },
+    "logistic::ch1_only_attn_entropy": {
+      "num_features": 24,
+      "auroc": 0.5736,
+      "auroc_95ci": [
+        0.471,
+        0.6592
+      ],
+      "auprc": 0.0479,
+      "within_trace_auroc": null,
+      "within_trace_groups": 0,
+      "within_root_auroc": 0.5479,
+      "within_root_groups": 8,
+      "brier_cal": 0.2805,
+      "ece_cal": 0.4827
+    },
+    "logistic::ch1_only_kv_norm": {
+      "num_features": 32,
+      "auroc": 0.7171,
+      "auroc_95ci": [
+        0.6516,
+        0.7754
+      ],
+      "auprc": 0.1177,
+      "within_trace_auroc": null,
+      "within_trace_groups": 0,
+      "within_root_auroc": 0.5865,
+      "within_root_groups": 8,
+      "brier_cal": 0.1283,
+      "ece_cal": 0.2656
+    },
+    "logistic::ch1_only_drift": {
+      "num_features": 16,
+      "auroc": 0.7088,
+      "auroc_95ci": [
+        0.6373,
+        0.7744
+      ],
+      "auprc": 0.0803,
+      "within_trace_auroc": null,
+      "within_trace_groups": 0,
+      "within_root_auroc": 0.6307,
+      "within_root_groups": 8,
+      "brier_cal": 0.2265,
+      "ece_cal": 0.425
+    },
+    "logistic::ch1_only_cache_sim": {
+      "num_features": 8,
+      "auroc": 0.6065,
+      "auroc_95ci": [
+        0.5488,
+        0.6633
+      ],
+      "auprc": 0.0577,
+      "within_trace_auroc": null,
+      "within_trace_groups": 0,
+      "within_root_auroc": 0.5458,
+      "within_root_groups": 8,
+      "brier_cal": 0.2985,
+      "ece_cal": 0.5063
+    },
+    "logistic::ch1_all4_plus_len": {
+      "num_features": 82,
+      "auroc": 0.9731,
+      "auroc_95ci": [
+        0.9625,
+        0.9858
+      ],
+      "auprc": 0.6969,
+      "within_trace_auroc": null,
+      "within_trace_groups": 0,
+      "within_root_auroc": 0.9598,
+      "within_root_groups": 8,
+      "brier_cal": 0.0356,
+      "ece_cal": 0.1018
+    },
+    "logistic::ch1_no_attn_plus_len": {
+      "num_features": 58,
+      "auroc": 0.9733,
+      "auroc_95ci": [
+        0.9635,
+        0.9846
+      ],
+      "auprc": 0.7083,
+      "within_trace_auroc": null,
+      "within_trace_groups": 0,
+      "within_root_auroc": 0.9623,
+      "within_root_groups": 8,
+      "brier_cal": 0.0355,
+      "ece_cal": 0.1017
+    },
+    "logistic::layers_shallow": {
+      "num_features": 12,
+      "auroc": 0.6011,
+      "auroc_95ci": [
+        0.5126,
+        0.6678
+      ],
+      "auprc": 0.0505,
+      "within_trace_auroc": null,
+      "within_trace_groups": 0,
+      "within_root_auroc": 0.5581,
+      "within_root_groups": 8,
+      "brier_cal": 0.2557,
+      "ece_cal": 0.4533
+    },
+    "logistic::layers_middle": {
+      "num_features": 12,
+      "auroc": 0.6348,
+      "auroc_95ci": [
+        0.5976,
+        0.6691
+      ],
+      "auprc": 0.0569,
+      "within_trace_auroc": null,
+      "within_trace_groups": 0,
+      "within_root_auroc": 0.6239,
+      "within_root_groups": 8,
+      "brier_cal": 0.2918,
+      "ece_cal": 0.4926
+    },
+    "logistic::layers_deep": {
+      "num_features": 24,
+      "auroc": 0.6892,
+      "auroc_95ci": [
+        0.6256,
+        0.7519
+      ],
+      "auprc": 0.0819,
+      "within_trace_auroc": null,
+      "within_trace_groups": 0,
+      "within_root_auroc": 0.6252,
+      "within_root_groups": 8,
+      "brier_cal": 0.2295,
+      "ece_cal": 0.4232
+    },
+    "mlp::ch1_all_4_signals": {
+      "num_features": 80,
+      "mean_auroc": 0.761,
+      "std_auroc": 0.0125,
+      "per_seed": [
+        {
+          "seed": 42,
+          "auroc": 0.7613,
+          "auroc_95ci": [
+            0.6889,
+            0.8268
+          ],
+          "auprc": 0.152,
+          "within_trace_auroc": null,
+          "within_trace_groups": 0,
+          "within_root_auroc": 0.6114,
+          "within_root_groups": 8,
+          "brier_cal": 0.1142,
+          "ece_cal": 0.2281
+        },
+        {
+          "seed": 43,
+          "auroc": 0.7455,
+          "auroc_95ci": [
+            0.6733,
+            0.8145
+          ],
+          "auprc": 0.146,
+          "within_trace_auroc": null,
+          "within_trace_groups": 0,
+          "within_root_auroc": 0.6064,
+          "within_root_groups": 8,
+          "brier_cal": 0.1297,
+          "ece_cal": 0.2588
+        },
+        {
+          "seed": 44,
+          "auroc": 0.7761,
+          "auroc_95ci": [
+            0.7003,
+            0.8491
+          ],
+          "auprc": 0.1576,
+          "within_trace_auroc": null,
+          "within_trace_groups": 0,
+          "within_root_auroc": 0.6124,
+          "within_root_groups": 8,
+          "brier_cal": 0.1098,
+          "ece_cal": 0.2227
+        }
+      ]
+    },
+    "mlp::ch1_no_attn_entropy": {
+      "num_features": 56,
+      "mean_auroc": 0.7744,
+      "std_auroc": 0.0108,
+      "per_seed": [
+        {
+          "seed": 42,
+          "auroc": 0.7857,
+          "auroc_95ci": [
+            0.7186,
+            0.8458
+          ],
+          "auprc": 0.1636,
+          "within_trace_auroc": null,
+          "within_trace_groups": 0,
+          "within_root_auroc": 0.642,
+          "within_root_groups": 8,
+          "brier_cal": 0.1095,
+          "ece_cal": 0.2272
+        },
+        {
+          "seed": 43,
+          "auroc": 0.7598,
+          "auroc_95ci": [
+            0.6885,
+            0.821
+          ],
+          "auprc": 0.1351,
+          "within_trace_auroc": null,
+          "within_trace_groups": 0,
+          "within_root_auroc": 0.6158,
+          "within_root_groups": 8,
+          "brier_cal": 0.1278,
+          "ece_cal": 0.2545
+        },
+        {
+          "seed": 44,
+          "auroc": 0.7777,
+          "auroc_95ci": [
+            0.714,
+            0.8343
+          ],
+          "auprc": 0.1603,
+          "within_trace_auroc": null,
+          "within_trace_groups": 0,
+          "within_root_auroc": 0.6346,
+          "within_root_groups": 8,
+          "brier_cal": 0.1188,
+          "ece_cal": 0.2389
+        }
+      ]
+    },
+    "mlp::ch1_all4_plus_len": {
+      "num_features": 82,
+      "mean_auroc": 0.9683,
+      "std_auroc": 0.0022,
+      "per_seed": [
+        {
+          "seed": 42,
+          "auroc": 0.9656,
+          "auroc_95ci": [
+            0.95,
+            0.9825
+          ],
+          "auprc": 0.6581,
+          "within_trace_auroc": null,
+          "within_trace_groups": 0,
+          "within_root_auroc": 0.9502,
+          "within_root_groups": 8,
+          "brier_cal": 0.0338,
+          "ece_cal": 0.0776
+        },
+        {
+          "seed": 43,
+          "auroc": 0.9683,
+          "auroc_95ci": [
+            0.9551,
+            0.9831
+          ],
+          "auprc": 0.6662,
+          "within_trace_auroc": null,
+          "within_trace_groups": 0,
+          "within_root_auroc": 0.9464,
+          "within_root_groups": 8,
+          "brier_cal": 0.0338,
+          "ece_cal": 0.0784
+        },
+        {
+          "seed": 44,
+          "auroc": 0.9711,
+          "auroc_95ci": [
+            0.9557,
+            0.9858
+          ],
+          "auprc": 0.7289,
+          "within_trace_auroc": null,
+          "within_trace_groups": 0,
+          "within_root_auroc": 0.9591,
+          "within_root_groups": 8,
+          "brier_cal": 0.0277,
+          "ece_cal": 0.0632
+        }
+      ]
+    },
+    "mlp::baseline_len_plus_out_ent": {
+      "num_features": 4,
+      "mean_auroc": 0.9883,
+      "std_auroc": 0.0098,
+      "per_seed": [
+        {
+          "seed": 42,
+          "auroc": 0.9957,
+          "auroc_95ci": [
+            0.9929,
+            0.998
+          ],
+          "auprc": 0.9286,
+          "within_trace_auroc": null,
+          "within_trace_groups": 0,
+          "within_root_auroc": 0.9902,
+          "within_root_groups": 8,
+          "brier_cal": 0.0317,
+          "ece_cal": 0.0832
+        },
+        {
+          "seed": 43,
+          "auroc": 0.9744,
+          "auroc_95ci": [
+            0.9572,
+            0.9911
+          ],
+          "auprc": 0.7646,
+          "within_trace_auroc": null,
+          "within_trace_groups": 0,
+          "within_root_auroc": 0.9748,
+          "within_root_groups": 8,
+          "brier_cal": 0.0609,
+          "ece_cal": 0.167
+        },
+        {
+          "seed": 44,
+          "auroc": 0.9947,
+          "auroc_95ci": [
+            0.9918,
+            0.9978
+          ],
+          "auprc": 0.9313,
+          "within_trace_auroc": null,
+          "within_trace_groups": 0,
+          "within_root_auroc": 0.9913,
+          "within_root_groups": 8,
+          "brier_cal": 0.0353,
+          "ece_cal": 0.1011
+        }
+      ]
+    }
+  },
+  "plan_c_attn_entropy_delta": {
+    "logistic_all4_auroc": 0.7965,
+    "logistic_no_attn_entropy_auroc": 0.7902,
+    "delta_auroc": 0.0063
+  }
+}
