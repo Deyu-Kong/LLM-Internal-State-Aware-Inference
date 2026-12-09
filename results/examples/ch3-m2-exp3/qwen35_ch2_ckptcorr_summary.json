@@ -1,0 +1,70 @@
+{
+  "platt_params": {
+    "42": [
+      0.5079,
+      0.5436
+    ],
+    "43": [
+      0.7542,
+      0.5012
+    ],
+    "44": [
+      0.5436,
+      0.4938
+    ]
+  },
+  "splits": {
+    "calibration": {
+      "ensemble_y_ckpt_corr": {
+        "n_ckpts": 4377,
+        "pos_rate": 0.7514,
+        "auroc": 0.8999,
+        "auprc": 0.962,
+        "within_root_auroc": 0.959,
+        "within_root_groups": 105,
+        "brier_cal": 0.108
+      },
+      "per_seed_mean_auroc": 0.8867,
+      "per_seed_std_auroc": 0.0112
+    },
+    "test_gsm8k": {
+      "ensemble_y_ckpt_corr": {
+        "n_ckpts": 2804,
+        "pos_rate": 0.8573,
+        "auroc": 0.9415,
+        "auprc": 0.9886,
+        "within_root_auroc": 0.9713,
+        "within_root_groups": 139,
+        "brier_cal": 0.0652
+      },
+      "per_seed_mean_auroc": 0.931,
+      "per_seed_std_auroc": 0.0081
+    },
+    "test_math500": {
+      "ensemble_y_ckpt_corr": {
+        "n_ckpts": 7656,
+        "pos_rate": 0.7439,
+        "auroc": 0.8788,
+        "auprc": 0.9481,
+        "within_root_auroc": 0.9572,
+        "within_root_groups": 344,
+        "brier_cal": 0.1143
+      },
+      "per_seed_mean_auroc": 0.8683,
+      "per_seed_std_auroc": 0.0097
+    },
+    "test_aime": {
+      "ensemble_y_ckpt_corr": {
+        "n_ckpts": 3840,
+        "pos_rate": 0.2727,
+        "auroc": 0.9862,
+        "auprc": 0.9613,
+        "within_root_auroc": 0.9759,
+        "within_root_groups": 37,
+        "brier_cal": 0.0612
+      },
+      "per_seed_mean_auroc": 0.9809,
+      "per_seed_std_auroc": 0.0025
+    }
+  }
+}

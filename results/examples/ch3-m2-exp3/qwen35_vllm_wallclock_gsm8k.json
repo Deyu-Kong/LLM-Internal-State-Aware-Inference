@@ -1,0 +1,82 @@
+{
+  "status": "success",
+  "experiment_id": "m2-vllm-wallclock-qwen35-gsm8k-001",
+  "started_at": "2026-12-09T11:28:33.065639+00:00",
+  "finished_at": "2026-12-09T11:42:46.117163+00:00",
+  "gpu": {
+    "physical_index": 3,
+    "uuid": "GPU-860f949a-7709-0357-5681-d784e5abea66",
+    "name": "NVIDIA RTX A6000",
+    "driver": "535.129.03",
+    "memory_used_mib": 12014,
+    "memory_free_mib": 36662
+  },
+  "model": "/data1/kdy/LLMs/Qwen3.5-9B",
+  "split_name": "test_gsm8k",
+  "load_seconds": 89.84,
+  "full_cot_8192": {
+    "tag": "full_cot_8192",
+    "n_samples": 100,
+    "accuracy": 0.97,
+    "early_or_budget_stopped": 6,
+    "wall_clock_seconds": 339.07,
+    "stage1_seconds": 338.06,
+    "stage2_close_seconds": 1.01,
+    "total_generated_tokens": 308933,
+    "mean_thinking_tokens": 2771.0,
+    "mean_answer_tokens": 314.5,
+    "effective_tokens_per_s": 911.1
+  },
+  "s1_static": {
+    "tag": "s1_static_2048",
+    "n_samples": 100,
+    "accuracy": 0.94,
+    "early_or_budget_stopped": 50,
+    "wall_clock_seconds": 118.65,
+    "stage1_seconds": 107.54,
+    "stage2_close_seconds": 11.11,
+    "total_generated_tokens": 172058,
+    "mean_thinking_tokens": 1578.6,
+    "mean_answer_tokens": 140.0,
+    "effective_tokens_per_s": 1450.1
+  },
+  "adaptive_early_stop": {
+    "tag": "adaptive_ch1_pure_tau0.85",
+    "n_samples": 100,
+    "accuracy": 0.91,
+    "early_or_budget_stopped": 78,
+    "wall_clock_seconds": 286.35,
+    "stage1_seconds": 270.9,
+    "stage2_close_seconds": 15.45,
+    "total_generated_tokens": 171236,
+    "mean_thinking_tokens": 1658.5,
+    "mean_answer_tokens": 53.0,
+    "effective_tokens_per_s": 598.0
+  },
+  "estimated_probe_and_controller_overhead_s": 2.88,
+  "adaptive_wall_clock_with_overhead_s": 289.23,
+  "wall_clock_speedup_vs_full": 1.172,
+  "token_saving_vs_full_pct": 44.57,
+  "git": {
+    "commit": "ce7a56ad826212cac727d38b2f84a87090c4221a",
+    "dirty": true
+  },
+  "environment": {
+    "python": "3.11.9",
+    "platform": "Linux-5.4.0-42-generic-x86_64-with-glibc2.31",
+    "machine": "x86_64",
+    "processor": "x86_64",
+    "packages": {
+      "state-inference": null,
+      "PyYAML": "6.0.1",
+      "torch": "2.10.0",
+      "transformers": "5.5.3",
+      "peft": "0.10.0",
+      "datasets": "2.19.0",
+      "vllm": "0.19.0"
+    },
+    "cuda_version": null,
+    "gpu_information": null,
+    "gpu_status": "not_inspected_cpu_only_smoke"
+  }
+}

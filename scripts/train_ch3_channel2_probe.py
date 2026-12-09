@@ -33,7 +33,7 @@ from torch import nn
 from state_inference.kv_probe.hybrid_active_probe import HybridActiveKVProbe
 from state_inference.manifest import environment, git_state
 from state_inference.runtime.devices import select_idle_gpu
-from state_inference.thinking.parsing import default_thinking_tags
+from state_inference.thinking.parsing import answers_equivalent, default_thinking_tags
 
 
 def parse_args() -> argparse.Namespace:
@@ -63,6 +63,9 @@ def parse_args() -> argparse.Namespace:
     p.add_argument("--max-seq-len", type=int, default=6144)
     p.add_argument("--test-max-seq-len", type=int, default=9216)
     p.add_argument("--completed-only-train", action="store_true")
+    p.add_argument("--truncate-train", action="store_true", help="Truncate long train/cal sequences to max_seq_len instead of skipping")
+    p.add_argument("--target-mode", choices=("trace_corr", "ckpt_corr"), default="trace_corr")
+    p.add_argument("--select-by", choices=("cal_loss", "cal_auroc"), default="cal_loss")
     p.add_argument("--cache-kv-cpu", action="store_true", help="Pre-cache frozen train/cal full-attn KV in CPU RAM once")
     p.add_argument("--eval-from-dir", default=None, help="Load trained seed_{seed}_probe.pt checkpoints from this dir and skip training")
     p.add_argument("--seeds", type=int, nargs="+", default=[42, 43, 44])
@@ -99,6 +102,8 @@ def build_trace_items(
     *,
     max_seq_len: int,
     completed_only: bool,
+    target_mode: str = "trace_corr",
+    truncate_overlength: bool = False,
 ) -> list[dict]:
     traces = load_jsonl(rollout_dir / "traces.jsonl")
     labels = load_jsonl(rollout_dir / "checkpoint_labels.jsonl")
@@ -119,7 +124,10 @@ def build_trace_items(
         think_ids = tokenizer.encode(tr["thinking_text"], add_special_tokens=False)
         full_ids = prompt_ids + think_ids
         if len(full_ids) > max_seq_len:
-            continue
+            if truncate_overlength:
+                full_ids = full_ids[:max_seq_len]
+            else:
+                continue
 
         prompt_len = len(prompt_ids)
         prefix_lens = []
@@ -131,6 +139,11 @@ def build_trace_items(
                 valid_ckpts.append(c)
         if not prefix_lens:
             continue
+        ref_ans = lb.get("reference_answer")
+        if target_mode == "ckpt_corr":
+            y_targets = [int(answers_equivalent(c.get("probe_answer"), ref_ans)) for c in valid_ckpts]
+        else:
+            y_targets = [int(c["y_corr"]) for c in valid_ckpts]
         items.append(
             {
                 "sample_id": lb["sample_id"],
@@ -141,7 +154,7 @@ def build_trace_items(
                 "input_ids": full_ids,
                 "prefix_lens": prefix_lens,
                 "thinking_positions": [int(c["thinking_token_pos"]) for c in valid_ckpts],
-                "y_corr": [int(c["y_corr"]) for c in valid_ckpts],
+                "y_corr": y_targets,
                 "y_red_self": [int(c["y_red_self"]) for c in valid_ckpts],
                 "y_red_safe": [int(c["y_red_safe"]) for c in valid_ckpts],
             }
@@ -473,10 +486,12 @@ def main() -> None:
     train_items = build_trace_items(
         Path(args.train_rollout_dir), tokenizer, args.model_family,
         max_seq_len=args.max_seq_len, completed_only=args.completed_only_train,
+        target_mode=args.target_mode, truncate_overlength=args.truncate_train,
     )
     cal_items = build_trace_items(
         Path(args.cal_rollout_dir), tokenizer, args.model_family,
         max_seq_len=args.max_seq_len, completed_only=args.completed_only_train,
+        target_mode=args.target_mode, truncate_overlength=args.truncate_train,
     )
 
     test_suites: list[dict] = []
@@ -485,6 +500,7 @@ def main() -> None:
         t_items = build_trace_items(
             Path(rdir), tokenizer, args.model_family,
             max_seq_len=args.test_max_seq_len, completed_only=(comp == "1"),
+            target_mode=args.target_mode,
         )
         test_suites.append(
             {
@@ -564,6 +580,7 @@ def main() -> None:
 
             rng = random.Random(seed)
             best_cal_loss = math.inf
+            best_cal_score = -math.inf
             best_state = None
             best_cal_logits = None
 
@@ -603,7 +620,9 @@ def main() -> None:
                     )
                 cal_auc = float(roc_auc_score(cal_y, cal_logits)) if len(set(cal_y.tolist())) == 2 else 0.0
                 print(f"  seed={seed} epoch={ep + 1}/{args.epochs} train_loss={ep_loss/len(order):.4f} cal_loss={cal_loss:.4f} cal_auroc={cal_auc:.4f}", flush=True)
-                if cal_loss < best_cal_loss:
+                score = cal_auc if args.select_by == "cal_auroc" else -cal_loss
+                if score > best_cal_score:
+                    best_cal_score = score
                     best_cal_loss = cal_loss
                     best_state = probe.state_dict_trainable()
                     best_cal_logits = cal_logits
@@ -679,6 +698,14 @@ def main() -> None:
 
     # Aggregate 3-seed metrics + Dual-Gate fusion analysis on each test suite
     mean_cal_p2 = np.mean(np.stack(cal_seed_probs, axis=0), axis=0)
+    (run_dir / "cal_predictions.jsonl").write_text(
+        "\n".join(
+            json.dumps({**r, "prob_cal_ch2": round(float(p), 6)})
+            for r, p in zip(cal_meta_ref, mean_cal_p2)
+        )
+        + "\n",
+        encoding="utf-8",
+    )
     aggregate_tests = {}
     dual_gate_results = {}
     for ts in test_suites:
