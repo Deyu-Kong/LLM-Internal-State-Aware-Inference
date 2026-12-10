@@ -106,3 +106,49 @@ def build_checkpoint_trigger(kind: str, **kwargs) -> CheckpointTrigger:
     if kind not in registry:
         raise ValueError(f"Unknown checkpoint trigger kind: {kind!r}")
     return registry[kind](**kwargs)
+
+
+def compute_causal_checkpoint_mask_from_token_ids(
+    token_ids: list[int],
+    ckpt_positions: list[int],
+    decode_fn,
+    trigger_kind: str,
+    *,
+    min_tokens: int = 24,
+) -> list[bool]:
+    """Strictly causal checkpoint eligibility mask using ONLY prefix `token_ids[:pos]`.
+
+    Never reads `len(token_ids)` (future total length) or any token index >= `pos`.
+    For incremental decoding, decodes `token_ids[:pos]` and takes the exact incremental
+    text delta `cur_text[len(prev_text):]` (falling back to slice decode if prefix changed
+    due to multi-byte UTF-8 boundary) so multi-byte / LaTeX / cross-token newlines match
+    true online token-by-token streaming.
+    """
+    if trigger_kind == "fixed_stride_128":
+        return [True] * len(ckpt_positions)
+    if trigger_kind == "fixed_stride_256":
+        return [pos % 256 == 0 for pos in ckpt_positions]
+
+    trig = build_checkpoint_trigger(
+        "paragraph_boundary" if trigger_kind == "paragraph_boundary" else "reflection_anchor",
+        min_tokens=min_tokens,
+    )
+    eligible: list[bool] = []
+    prev_text = ""
+    prev_pos = 0
+    for pos in ckpt_positions:
+        if pos <= prev_pos:
+            eligible.append(False)
+            continue
+        # Strictly causal slice: ONLY tokens in [0, pos) are ever inspected.
+        prefix_ids = token_ids[:pos]
+        cur_text = decode_fn(prefix_ids)
+        if cur_text.startswith(prev_text):
+            delta_text = cur_text[len(prev_text) :]
+        else:
+            delta_text = decode_fn(token_ids[prev_pos:pos])
+        fired = trig.should_trigger(pos, delta_text)
+        eligible.append(fired)
+        prev_text = cur_text
+        prev_pos = pos
+    return eligible

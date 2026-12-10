@@ -30,20 +30,40 @@ def parse_args() -> argparse.Namespace:
     p.add_argument("--train-sig-dir", required=True)
     p.add_argument("--cal-sig-dir", required=True)
     p.add_argument("--test-sig-dir", required=True)
-    p.add_argument("--target", choices=("y_corr", "y_red_self", "y_red_safe"), default="y_corr")
+    p.add_argument("--target", choices=("y_corr", "y_red_self", "y_red_safe", "y_ckpt_corr"), default="y_corr")
+    p.add_argument("--train-rollout-dir", default=None, help="Required when --target y_ckpt_corr")
+    p.add_argument("--cal-rollout-dir", default=None, help="Required when --target y_ckpt_corr")
+    p.add_argument("--test-rollout-dir", default=None, help="Required when --target y_ckpt_corr")
     p.add_argument("--completed-only", action="store_true")
     p.add_argument("--hidden-dim", type=int, default=256, help="First hidden width (tune to match Ch2 params)")
     p.add_argument("--epochs", type=int, default=12)
     p.add_argument("--batch-size", type=int, default=256)
     p.add_argument("--lr", type=float, default=1e-3)
     p.add_argument("--weight-decay", type=float, default=1e-2)
+    p.add_argument("--select-by", choices=("cal_loss", "cal_auroc"), default="cal_auroc")
     p.add_argument("--seeds", type=int, nargs="+", default=[42, 43, 44])
     p.add_argument("--device", default="cpu")
     p.add_argument("--output-dir", default="results/runs/ch3-m1-step4b")
     return p.parse_args()
 
 
-def load_hidden_and_meta(sig_dir: Path, *, target: str, completed_only: bool):
+def build_ckpt_corr_map(rollout_dir: Path) -> dict[tuple[str, int, int], int]:
+    from state_inference.thinking.parsing import answers_equivalent
+
+    out: dict[tuple[str, int, int], int] = {}
+    for line in (rollout_dir / "checkpoint_labels.jsonl").read_text(encoding="utf-8").splitlines():
+        if not line.strip():
+            continue
+        r = json.loads(line)
+        ref = r.get("reference_answer")
+        for c in r.get("checkpoints") or []:
+            out[(r["sample_id"], int(r["trace_idx"]), int(c["thinking_token_pos"]))] = int(
+                answers_equivalent(c.get("probe_answer"), ref)
+            )
+    return out
+
+
+def load_hidden_and_meta(sig_dir: Path, *, target: str, completed_only: bool, rollout_dir: Path | None = None):
     feat_rows = [
         json.loads(l)
         for l in (sig_dir / "checkpoint_features.jsonl").read_text(encoding="utf-8").splitlines()
@@ -57,7 +77,13 @@ def load_hidden_and_meta(sig_dir: Path, *, target: str, completed_only: bool):
     keep = [i for i, r in enumerate(feat_rows) if (not completed_only or r.get("has_end_tag"))]
     rows = [feat_rows[i] for i in keep]
     x = h_all[keep]
-    y = np.array([int(r[target]) for r in rows], dtype=np.int64)
+    if target == "y_ckpt_corr":
+        if rollout_dir is None:
+            raise ValueError("--*-rollout-dir is required for --target y_ckpt_corr")
+        cmap = build_ckpt_corr_map(rollout_dir)
+        y = np.array([cmap[(r["sample_id"], int(r["trace_idx"]), int(r["thinking_token_pos"]))] for r in rows], dtype=np.int64)
+    else:
+        y = np.array([int(r[target]) for r in rows], dtype=np.int64)
     return x, y, rows
 
 
@@ -172,6 +198,7 @@ def train_one_seed(
     x_cal_d = x_cal.to(device)
     y_cal_t = torch.tensor(y_cal, dtype=torch.float32, device=device)
 
+    best_score = -math.inf
     best_loss = math.inf
     best_state = None
     for _ in range(args.epochs):
@@ -189,7 +216,10 @@ def train_one_seed(
         with torch.no_grad():
             cal_logits = model(x_cal_d)
             cal_loss = float(criterion(cal_logits, y_cal_t).item())
-        if cal_loss < best_loss:
+            cal_auc = float(roc_auc_score(y_cal, cal_logits.cpu().numpy())) if len(set(y_cal.tolist())) == 2 else 0.0
+        score = cal_auc if args.select_by == "cal_auroc" else -cal_loss
+        if score > best_score:
+            best_score = score
             best_loss = cal_loss
             best_state = {k: v.detach().cpu().clone() for k, v in model.state_dict().items()}
 
@@ -206,9 +236,24 @@ def main() -> None:
     run_dir = Path(args.output_dir) / args.experiment_id
     run_dir.mkdir(parents=True, exist_ok=False)
 
-    x_tr, y_tr, rows_tr = load_hidden_and_meta(Path(args.train_sig_dir), target=args.target, completed_only=args.completed_only)
-    x_cal, y_cal, rows_cal = load_hidden_and_meta(Path(args.cal_sig_dir), target=args.target, completed_only=args.completed_only)
-    x_te, y_te, rows_te = load_hidden_and_meta(Path(args.test_sig_dir), target=args.target, completed_only=args.completed_only)
+    x_tr, y_tr, rows_tr = load_hidden_and_meta(
+        Path(args.train_sig_dir),
+        target=args.target,
+        completed_only=args.completed_only,
+        rollout_dir=Path(args.train_rollout_dir) if args.train_rollout_dir else None,
+    )
+    x_cal, y_cal, rows_cal = load_hidden_and_meta(
+        Path(args.cal_sig_dir),
+        target=args.target,
+        completed_only=args.completed_only,
+        rollout_dir=Path(args.cal_rollout_dir) if args.cal_rollout_dir else None,
+    )
+    x_te, y_te, rows_te = load_hidden_and_meta(
+        Path(args.test_sig_dir),
+        target=args.target,
+        completed_only=args.completed_only,
+        rollout_dir=Path(args.test_rollout_dir) if args.test_rollout_dir else None,
+    )
 
     # Leakage check
     r_tr = {r["root_id"] for r in rows_tr}
@@ -250,7 +295,7 @@ def main() -> None:
     # Save mean calibrated test predictions for downstream Dual-Gate fusion evaluation
     mean_probs = np.mean(np.stack(all_probs_te, axis=0), axis=0)
     pred_lines = []
-    for r, p in zip(rows_te, mean_probs):
+    for r, yt, p in zip(rows_te, y_te, mean_probs):
         pred_lines.append(
             json.dumps(
                 {
@@ -258,7 +303,7 @@ def main() -> None:
                     "root_id": r["root_id"],
                     "trace_idx": r["trace_idx"],
                     "thinking_token_pos": r["thinking_token_pos"],
-                    "y_true": int(r[args.target]),
+                    "y_true": int(yt),
                     "y_red_self": int(r["y_red_self"]),
                     "y_corr": int(r["y_corr"]),
                     "prob_cal": round(float(p), 6),
@@ -267,7 +312,12 @@ def main() -> None:
         )
     (run_dir / "test_predictions.jsonl").write_text("\n".join(pred_lines) + "\n", encoding="utf-8")
 
+    ens_auroc = float(roc_auc_score(y_te, mean_probs)) if len(set(y_te.tolist())) == 2 else None
+    ens_auprc = float(average_precision_score(y_te, mean_probs)) if len(set(y_te.tolist())) == 2 else None
+    ens_w_rt, ens_n_rt = within_group_auroc(rows_te, mean_probs, y_te, "root")
+    ens_ci = root_bootstrap_ci(rows_te, mean_probs, y_te, seed=42)
     aucs = [m["auroc"] for m in per_seed if m["auroc"] is not None]
+    w_rts = [m["within_root_auroc"] for m in per_seed if m["within_root_auroc"] is not None]
     briers = [m["brier_cal"] for m in per_seed]
     summary = {
         "experiment_id": args.experiment_id,
@@ -286,7 +336,14 @@ def main() -> None:
         },
         "mean_auroc": round(float(np.mean(aucs)), 4) if aucs else None,
         "std_auroc": round(float(np.std(aucs)), 4) if aucs else None,
+        "mean_within_root_auroc": round(float(np.mean(w_rts)), 4) if w_rts else None,
         "mean_brier_cal": round(float(np.mean(briers)), 4),
+        "ensemble_auroc": round(ens_auroc, 4) if ens_auroc is not None else None,
+        "ensemble_auroc_95ci": ens_ci,
+        "ensemble_auprc": round(ens_auprc, 4) if ens_auprc is not None else None,
+        "ensemble_within_root_auroc": round(ens_w_rt, 4) if ens_w_rt is not None else None,
+        "ensemble_within_root_groups": ens_n_rt,
+        "ensemble_brier_cal": round(float(brier_score_loss(y_te, mean_probs)), 4),
         "per_seed": per_seed,
     }
     (run_dir / "result.json").write_text(json.dumps(summary, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")

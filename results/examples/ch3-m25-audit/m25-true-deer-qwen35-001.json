@@ -1,0 +1,468 @@
+{
+  "status": "success",
+  "experiment_id": "m25-true-deer-qwen35-001",
+  "started_at": "2026-12-10T03:31:58.094222+00:00",
+  "finished_at": "2026-12-10T04:02:35.600603+00:00",
+  "gpu": {
+    "physical_index": 3,
+    "uuid": "GPU-860f949a-7709-0357-5681-d784e5abea66",
+    "name": "NVIDIA RTX A6000",
+    "driver": "535.129.03",
+    "memory_used_mib": 2,
+    "memory_free_mib": 48674
+  },
+  "model": "/data1/kdy/LLMs/Qwen3.5-9B",
+  "load_seconds": 69.85,
+  "splits": {
+    "test_gsm8k": {
+      "n_traces": 200,
+      "total_trials_executed": 2416,
+      "trial_wall_seconds": 265.5,
+      "mean_ms_per_trial_batched": 109.89,
+      "full_budget_ref_acc": 0.935,
+      "full_budget_ref_total_tokens": 4433.8,
+      "deer_threshold_curve": {
+        "tau=0.5": {
+          "acc_point": 0.77,
+          "acc_root_95ci": [
+            0.715,
+            0.83
+          ],
+          "mean_thinking_tokens": 569.6,
+          "thinking_saving_pct": 86.14,
+          "mean_total_tokens_incl_trials": 587.7,
+          "total_token_saving_pct": 86.75,
+          "mean_trial_calls": 1.44,
+          "mean_rejected_trial_tokens": 5.5,
+          "est_trial_overhead_ms": 158.2
+        },
+        "tau=0.6": {
+          "acc_point": 0.83,
+          "acc_root_95ci": [
+            0.78,
+            0.88
+          ],
+          "mean_thinking_tokens": 595.2,
+          "thinking_saving_pct": 85.51,
+          "mean_total_tokens_incl_trials": 614.9,
+          "total_token_saving_pct": 86.13,
+          "mean_trial_calls": 1.56,
+          "mean_rejected_trial_tokens": 7.2,
+          "est_trial_overhead_ms": 172.0
+        },
+        "tau=0.7": {
+          "acc_point": 0.87,
+          "acc_root_95ci": [
+            0.825,
+            0.915
+          ],
+          "mean_thinking_tokens": 618.9,
+          "thinking_saving_pct": 84.94,
+          "mean_total_tokens_incl_trials": 639.9,
+          "total_token_saving_pct": 85.57,
+          "mean_trial_calls": 1.67,
+          "mean_rejected_trial_tokens": 8.6,
+          "est_trial_overhead_ms": 183.5
+        },
+        "tau=0.8": {
+          "acc_point": 0.905,
+          "acc_root_95ci": [
+            0.865,
+            0.945
+          ],
+          "mean_thinking_tokens": 633.0,
+          "thinking_saving_pct": 84.59,
+          "mean_total_tokens_incl_trials": 655.0,
+          "total_token_saving_pct": 85.23,
+          "mean_trial_calls": 1.75,
+          "mean_rejected_trial_tokens": 9.5,
+          "est_trial_overhead_ms": 191.8
+        },
+        "tau=0.85": {
+          "acc_point": 0.925,
+          "acc_root_95ci": [
+            0.89,
+            0.96
+          ],
+          "mean_thinking_tokens": 653.4,
+          "thinking_saving_pct": 84.1,
+          "mean_total_tokens_incl_trials": 676.1,
+          "total_token_saving_pct": 84.75,
+          "mean_trial_calls": 1.79,
+          "mean_rejected_trial_tokens": 10.2,
+          "est_trial_overhead_ms": 197.3
+        },
+        "tau=0.9": {
+          "acc_point": 0.95,
+          "acc_root_95ci": [
+            0.92,
+            0.98
+          ],
+          "mean_thinking_tokens": 688.0,
+          "thinking_saving_pct": 83.25,
+          "mean_total_tokens_incl_trials": 711.9,
+          "total_token_saving_pct": 83.94,
+          "mean_trial_calls": 1.89,
+          "mean_rejected_trial_tokens": 11.4,
+          "est_trial_overhead_ms": 207.1
+        },
+        "tau=0.93": {
+          "acc_point": 0.96,
+          "acc_root_95ci": [
+            0.93,
+            0.985
+          ],
+          "mean_thinking_tokens": 778.1,
+          "thinking_saving_pct": 81.06,
+          "mean_total_tokens_incl_trials": 804.7,
+          "total_token_saving_pct": 81.85,
+          "mean_trial_calls": 2.05,
+          "mean_rejected_trial_tokens": 14.1,
+          "est_trial_overhead_ms": 225.3
+        },
+        "tau=0.95": {
+          "acc_point": 0.96,
+          "acc_root_95ci": [
+            0.93,
+            0.985
+          ],
+          "mean_thinking_tokens": 816.5,
+          "thinking_saving_pct": 80.13,
+          "mean_total_tokens_incl_trials": 846.6,
+          "total_token_saving_pct": 80.91,
+          "mean_trial_calls": 2.17,
+          "mean_rejected_trial_tokens": 15.9,
+          "est_trial_overhead_ms": 238.5
+        },
+        "tau=0.97": {
+          "acc_point": 0.965,
+          "acc_root_95ci": [
+            0.94,
+            0.99
+          ],
+          "mean_thinking_tokens": 849.0,
+          "thinking_saving_pct": 79.34,
+          "mean_total_tokens_incl_trials": 880.9,
+          "total_token_saving_pct": 80.13,
+          "mean_trial_calls": 2.3,
+          "mean_rejected_trial_tokens": 17.8,
+          "est_trial_overhead_ms": 252.8
+        },
+        "tau=0.99": {
+          "acc_point": 0.965,
+          "acc_root_95ci": [
+            0.94,
+            0.99
+          ],
+          "mean_thinking_tokens": 974.4,
+          "thinking_saving_pct": 76.29,
+          "mean_total_tokens_incl_trials": 1019.1,
+          "total_token_saving_pct": 77.01,
+          "mean_trial_calls": 2.7,
+          "mean_rejected_trial_tokens": 23.5,
+          "est_trial_overhead_ms": 296.7
+        }
+      }
+    },
+    "test_math500": {
+      "n_traces": 500,
+      "total_trials_executed": 6692,
+      "trial_wall_seconds": 886.23,
+      "mean_ms_per_trial_batched": 132.43,
+      "full_budget_ref_acc": 0.86,
+      "full_budget_ref_total_tokens": 6246.6,
+      "deer_threshold_curve": {
+        "tau=0.5": {
+          "acc_point": 0.618,
+          "acc_root_95ci": [
+            0.58,
+            0.664
+          ],
+          "mean_thinking_tokens": 953.9,
+          "thinking_saving_pct": 83.73,
+          "mean_total_tokens_incl_trials": 977.6,
+          "total_token_saving_pct": 84.35,
+          "mean_trial_calls": 1.83,
+          "mean_rejected_trial_tokens": 10.2,
+          "est_trial_overhead_ms": 241.8
+        },
+        "tau=0.6": {
+          "acc_point": 0.7,
+          "acc_root_95ci": [
+            0.662,
+            0.744
+          ],
+          "mean_thinking_tokens": 1175.3,
+          "thinking_saving_pct": 79.95,
+          "mean_total_tokens_incl_trials": 1205.1,
+          "total_token_saving_pct": 80.71,
+          "mean_trial_calls": 2.26,
+          "mean_rejected_trial_tokens": 16.2,
+          "est_trial_overhead_ms": 299.3
+        },
+        "tau=0.7": {
+          "acc_point": 0.76,
+          "acc_root_95ci": [
+            0.726,
+            0.8
+          ],
+          "mean_thinking_tokens": 1396.2,
+          "thinking_saving_pct": 76.18,
+          "mean_total_tokens_incl_trials": 1432.5,
+          "total_token_saving_pct": 77.07,
+          "mean_trial_calls": 2.7,
+          "mean_rejected_trial_tokens": 22.6,
+          "est_trial_overhead_ms": 357.8
+        },
+        "tau=0.8": {
+          "acc_point": 0.818,
+          "acc_root_95ci": [
+            0.788,
+            0.852
+          ],
+          "mean_thinking_tokens": 1604.6,
+          "thinking_saving_pct": 72.63,
+          "mean_total_tokens_incl_trials": 1654.1,
+          "total_token_saving_pct": 73.52,
+          "mean_trial_calls": 3.15,
+          "mean_rejected_trial_tokens": 29.0,
+          "est_trial_overhead_ms": 416.9
+        },
+        "tau=0.85": {
+          "acc_point": 0.844,
+          "acc_root_95ci": [
+            0.814,
+            0.876
+          ],
+          "mean_thinking_tokens": 1744.5,
+          "thinking_saving_pct": 70.24,
+          "mean_total_tokens_incl_trials": 1802.7,
+          "total_token_saving_pct": 71.14,
+          "mean_trial_calls": 3.47,
+          "mean_rejected_trial_tokens": 33.9,
+          "est_trial_overhead_ms": 460.1
+        },
+        "tau=0.9": {
+          "acc_point": 0.87,
+          "acc_root_95ci": [
+            0.842,
+            0.898
+          ],
+          "mean_thinking_tokens": 1973.8,
+          "thinking_saving_pct": 66.33,
+          "mean_total_tokens_incl_trials": 2059.4,
+          "total_token_saving_pct": 67.03,
+          "mean_trial_calls": 4.02,
+          "mean_rejected_trial_tokens": 43.2,
+          "est_trial_overhead_ms": 532.1
+        },
+        "tau=0.93": {
+          "acc_point": 0.88,
+          "acc_root_95ci": [
+            0.852,
+            0.908
+          ],
+          "mean_thinking_tokens": 2125.2,
+          "thinking_saving_pct": 63.75,
+          "mean_total_tokens_incl_trials": 2226.2,
+          "total_token_saving_pct": 64.36,
+          "mean_trial_calls": 4.38,
+          "mean_rejected_trial_tokens": 50.5,
+          "est_trial_overhead_ms": 580.3
+        },
+        "tau=0.95": {
+          "acc_point": 0.888,
+          "acc_root_95ci": [
+            0.858,
+            0.916
+          ],
+          "mean_thinking_tokens": 2283.1,
+          "thinking_saving_pct": 61.06,
+          "mean_total_tokens_incl_trials": 2401.8,
+          "total_token_saving_pct": 61.55,
+          "mean_trial_calls": 4.72,
+          "mean_rejected_trial_tokens": 58.1,
+          "est_trial_overhead_ms": 625.3
+        },
+        "tau=0.97": {
+          "acc_point": 0.89,
+          "acc_root_95ci": [
+            0.862,
+            0.918
+          ],
+          "mean_thinking_tokens": 2442.5,
+          "thinking_saving_pct": 58.34,
+          "mean_total_tokens_incl_trials": 2576.2,
+          "total_token_saving_pct": 58.76,
+          "mean_trial_calls": 5.06,
+          "mean_rejected_trial_tokens": 64.7,
+          "est_trial_overhead_ms": 670.4
+        },
+        "tau=0.99": {
+          "acc_point": 0.896,
+          "acc_root_95ci": [
+            0.868,
+            0.922
+          ],
+          "mean_thinking_tokens": 2739.9,
+          "thinking_saving_pct": 53.27,
+          "mean_total_tokens_incl_trials": 2896.0,
+          "total_token_saving_pct": 53.64,
+          "mean_trial_calls": 5.74,
+          "mean_rejected_trial_tokens": 75.5,
+          "est_trial_overhead_ms": 760.7
+        }
+      }
+    },
+    "test_aime": {
+      "n_traces": 240,
+      "total_trials_executed": 3300,
+      "trial_wall_seconds": 551.28,
+      "mean_ms_per_trial_batched": 167.06,
+      "full_budget_ref_acc": 0.4667,
+      "full_budget_ref_total_tokens": 8158.5,
+      "deer_threshold_curve": {
+        "tau=0.5": {
+          "acc_point": 0.2542,
+          "acc_root_95ci": [
+            0.175,
+            0.3458
+          ],
+          "mean_thinking_tokens": 4865.0,
+          "thinking_saving_pct": 39.87,
+          "mean_total_tokens_incl_trials": 4973.7,
+          "total_token_saving_pct": 39.04,
+          "mean_trial_calls": 8.03,
+          "mean_rejected_trial_tokens": 94.4,
+          "est_trial_overhead_ms": 1340.6
+        },
+        "tau=0.6": {
+          "acc_point": 0.3208,
+          "acc_root_95ci": [
+            0.2292,
+            0.4125
+          ],
+          "mean_thinking_tokens": 5268.8,
+          "thinking_saving_pct": 34.88,
+          "mean_total_tokens_incl_trials": 5387.1,
+          "total_token_saving_pct": 33.97,
+          "mean_trial_calls": 8.71,
+          "mean_rejected_trial_tokens": 104.2,
+          "est_trial_overhead_ms": 1454.8
+        },
+        "tau=0.7": {
+          "acc_point": 0.3917,
+          "acc_root_95ci": [
+            0.2917,
+            0.4875
+          ],
+          "mean_thinking_tokens": 5765.8,
+          "thinking_saving_pct": 28.74,
+          "mean_total_tokens_incl_trials": 5896.7,
+          "total_token_saving_pct": 27.72,
+          "mean_trial_calls": 9.59,
+          "mean_rejected_trial_tokens": 116.6,
+          "est_trial_overhead_ms": 1601.6
+        },
+        "tau=0.8": {
+          "acc_point": 0.4167,
+          "acc_root_95ci": [
+            0.3083,
+            0.5208
+          ],
+          "mean_thinking_tokens": 5873.0,
+          "thinking_saving_pct": 27.41,
+          "mean_total_tokens_incl_trials": 6006.7,
+          "total_token_saving_pct": 26.37,
+          "mean_trial_calls": 9.78,
+          "mean_rejected_trial_tokens": 119.4,
+          "est_trial_overhead_ms": 1633.0
+        },
+        "tau=0.85": {
+          "acc_point": 0.425,
+          "acc_root_95ci": [
+            0.3208,
+            0.5292
+          ],
+          "mean_thinking_tokens": 5919.9,
+          "thinking_saving_pct": 26.83,
+          "mean_total_tokens_incl_trials": 6054.8,
+          "total_token_saving_pct": 25.79,
+          "mean_trial_calls": 9.86,
+          "mean_rejected_trial_tokens": 120.6,
+          "est_trial_overhead_ms": 1646.9
+        },
+        "tau=0.9": {
+          "acc_point": 0.4375,
+          "acc_root_95ci": [
+            0.3292,
+            0.5458
+          ],
+          "mean_thinking_tokens": 5980.7,
+          "thinking_saving_pct": 26.08,
+          "mean_total_tokens_incl_trials": 6117.1,
+          "total_token_saving_pct": 25.02,
+          "mean_trial_calls": 9.95,
+          "mean_rejected_trial_tokens": 122.1,
+          "est_trial_overhead_ms": 1662.2
+        },
+        "tau=0.93": {
+          "acc_point": 0.4583,
+          "acc_root_95ci": [
+            0.35,
+            0.5625
+          ],
+          "mean_thinking_tokens": 6014.3,
+          "thinking_saving_pct": 25.66,
+          "mean_total_tokens_incl_trials": 6151.6,
+          "total_token_saving_pct": 24.6,
+          "mean_trial_calls": 10.01,
+          "mean_rejected_trial_tokens": 122.9,
+          "est_trial_overhead_ms": 1671.9
+        },
+        "tau=0.95": {
+          "acc_point": 0.4625,
+          "acc_root_95ci": [
+            0.3542,
+            0.5625
+          ],
+          "mean_thinking_tokens": 6063.9,
+          "thinking_saving_pct": 25.05,
+          "mean_total_tokens_incl_trials": 6202.5,
+          "total_token_saving_pct": 23.98,
+          "mean_trial_calls": 10.1,
+          "mean_rejected_trial_tokens": 124.2,
+          "est_trial_overhead_ms": 1687.3
+        },
+        "tau=0.97": {
+          "acc_point": 0.4667,
+          "acc_root_95ci": [
+            0.3583,
+            0.5708
+          ],
+          "mean_thinking_tokens": 6177.5,
+          "thinking_saving_pct": 23.65,
+          "mean_total_tokens_incl_trials": 6318.9,
+          "total_token_saving_pct": 22.55,
+          "mean_trial_calls": 10.3,
+          "mean_rejected_trial_tokens": 127.0,
+          "est_trial_overhead_ms": 1721.4
+        },
+        "tau=0.99": {
+          "acc_point": 0.4708,
+          "acc_root_95ci": [
+            0.3625,
+            0.575
+          ],
+          "mean_thinking_tokens": 6299.4,
+          "thinking_saving_pct": 22.14,
+          "mean_total_tokens_incl_trials": 6446.3,
+          "total_token_saving_pct": 20.99,
+          "mean_trial_calls": 10.51,
+          "mean_rejected_trial_tokens": 130.1,
+          "est_trial_overhead_ms": 1755.5
+        }
+      }
+    }
+  }
+}

@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 from dataclasses import dataclass, field
+import math
 from typing import Callable, Literal
 
 
@@ -39,11 +40,12 @@ class DualGateConfig:
 
 @dataclass(frozen=True)
 class DualGateDecision:
-    action: Literal["continue", "early_stop", "budget_stop", "intercept_risk"]
+    action: Literal["continue", "early_stop", "budget_stop", "intercept_risk", "fail_closed"]
     inject_text: str | None = None
     gate1_triggered: bool = False
     gate2_called: bool = False
     gate2_passed: bool | None = None
+    fail_closed_reason: str | None = None
     redundancy_score: float | None = None
     calibrated_confidence: float | None = None
 
@@ -54,6 +56,7 @@ class DualGateStats:
     gate1_hits: int = 0
     gate2_calls: int = 0
     risk_interceptions: int = 0
+    fail_closed_count: int = 0
     stopped_reason: str | None = None
     stopped_at_thinking_token: int | None = None
     events: list[dict] = field(default_factory=list)
@@ -105,9 +108,28 @@ class DualGateThinkingController:
             if self.thinking_tokens < self.config.min_thinking_tokens:
                 return DualGateDecision(action="continue")
             if probe_confidence_fn is None:
-                raise ValueError("probe_confidence_fn is required in channel2_only mode")
+                self.stats.fail_closed_count += 1
+                return DualGateDecision(action="fail_closed", fail_closed_reason="missing_probe_fn")
             self.stats.gate2_calls += 1
-            conf = float(probe_confidence_fn())
+            try:
+                raw_conf = probe_confidence_fn()
+            except Exception as exc:
+                self.stats.fail_closed_count += 1
+                return DualGateDecision(
+                    action="fail_closed",
+                    gate2_called=True,
+                    gate2_passed=False,
+                    fail_closed_reason=f"probe_error:{type(exc).__name__}",
+                )
+            if raw_conf is None or not math.isfinite(float(raw_conf)):
+                self.stats.fail_closed_count += 1
+                return DualGateDecision(
+                    action="fail_closed",
+                    gate2_called=True,
+                    gate2_passed=False,
+                    fail_closed_reason="missing_or_nonfinite_confidence",
+                )
+            conf = float(raw_conf)
             passed = conf >= self.config.confidence_threshold
             if passed:
                 self.in_think = False
@@ -159,11 +181,44 @@ class DualGateThinkingController:
                 redundancy_score=r_score,
             )
 
-        # Dual-gate mode: invoke Channel 2 active KV probe on demand.
+        # Dual-gate mode: invoke Channel 2 active KV probe on demand (strictly fail-closed).
         if probe_confidence_fn is None:
-            raise ValueError("probe_confidence_fn is required in dual_gate mode")
+            self.stats.fail_closed_count += 1
+            self.consecutive_hits = 0
+            return DualGateDecision(
+                action="fail_closed",
+                gate1_triggered=True,
+                gate2_called=False,
+                gate2_passed=False,
+                fail_closed_reason="missing_probe_fn",
+                redundancy_score=r_score,
+            )
         self.stats.gate2_calls += 1
-        conf = float(probe_confidence_fn())
+        try:
+            raw_conf = probe_confidence_fn()
+        except Exception as exc:
+            self.stats.fail_closed_count += 1
+            self.consecutive_hits = 0
+            return DualGateDecision(
+                action="fail_closed",
+                gate1_triggered=True,
+                gate2_called=True,
+                gate2_passed=False,
+                fail_closed_reason=f"probe_error:{type(exc).__name__}",
+                redundancy_score=r_score,
+            )
+        if raw_conf is None or not math.isfinite(float(raw_conf)):
+            self.stats.fail_closed_count += 1
+            self.consecutive_hits = 0
+            return DualGateDecision(
+                action="fail_closed",
+                gate1_triggered=True,
+                gate2_called=True,
+                gate2_passed=False,
+                fail_closed_reason="missing_or_nonfinite_confidence",
+                redundancy_score=r_score,
+            )
+        conf = float(raw_conf)
         gate2 = conf >= self.config.confidence_threshold
         self.stats.events.append(
             {

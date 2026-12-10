@@ -1,0 +1,82 @@
+{
+  "status": "success",
+  "experiment_id": "m25-humaneval-earlystop-qwen35-001",
+  "started_at": "2026-12-10T04:03:15.096595+00:00",
+  "finished_at": "2026-12-10T04:07:53.519024+00:00",
+  "gpu": {
+    "physical_index": 3,
+    "uuid": "GPU-860f949a-7709-0357-5681-d784e5abea66",
+    "name": "NVIDIA RTX A6000",
+    "driver": "535.129.03",
+    "memory_used_mib": 2,
+    "memory_free_mib": 48674
+  },
+  "model": "/data1/kdy/LLMs/Qwen3.5-9B",
+  "load_seconds": 68.11,
+  "full_cot": {
+    "n_tasks": 164,
+    "passed": 154,
+    "pass_at_1": 0.939,
+    "mean_thinking_tokens": 959.4,
+    "mean_answer_tokens": 248.1,
+    "mean_total_tokens": 1207.5
+  },
+  "thinking_early_stop_results": {
+    "think_cap_256": {
+      "n_tasks": 164,
+      "actually_early_stopped_count": 163,
+      "actually_early_stopped_rate_pct": 99.39,
+      "passed": 153,
+      "pass_at_1": 0.9329,
+      "delta_vs_full_pp": -0.61,
+      "mean_thinking_tokens": 255.5,
+      "thinking_saving_pct": 73.37,
+      "mean_answer_tokens": 253.5,
+      "mean_total_tokens": 509.1,
+      "total_token_saving_pct": 57.84,
+      "vllm_code_gen_seconds": 50.78
+    },
+    "think_cap_384": {
+      "n_tasks": 164,
+      "actually_early_stopped_count": 156,
+      "actually_early_stopped_rate_pct": 95.12,
+      "passed": 154,
+      "pass_at_1": 0.939,
+      "delta_vs_full_pp": 0.0,
+      "mean_thinking_tokens": 379.8,
+      "thinking_saving_pct": 60.41,
+      "mean_answer_tokens": 243.5,
+      "mean_total_tokens": 623.3,
+      "total_token_saving_pct": 48.38,
+      "vllm_code_gen_seconds": 52.48
+    },
+    "think_cap_512": {
+      "n_tasks": 164,
+      "actually_early_stopped_count": 116,
+      "actually_early_stopped_rate_pct": 70.73,
+      "passed": 159,
+      "pass_at_1": 0.9695,
+      "delta_vs_full_pp": 3.05,
+      "mean_thinking_tokens": 486.6,
+      "thinking_saving_pct": 49.28,
+      "mean_answer_tokens": 253.5,
+      "mean_total_tokens": 740.1,
+      "total_token_saving_pct": 38.71,
+      "vllm_code_gen_seconds": 48.23
+    },
+    "think_cap_768": {
+      "n_tasks": 164,
+      "actually_early_stopped_count": 50,
+      "actually_early_stopped_rate_pct": 30.49,
+      "passed": 155,
+      "pass_at_1": 0.9451,
+      "delta_vs_full_pp": 0.61,
+      "mean_thinking_tokens": 607.6,
+      "thinking_saving_pct": 36.66,
+      "mean_answer_tokens": 255.1,
+      "mean_total_tokens": 862.7,
+      "total_token_saving_pct": 28.56,
+      "vllm_code_gen_seconds": 37.56
+    }
+  }
+}

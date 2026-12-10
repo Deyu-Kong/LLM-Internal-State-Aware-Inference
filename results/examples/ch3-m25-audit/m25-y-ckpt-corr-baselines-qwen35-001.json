@@ -1,0 +1,286 @@
+{
+  "experiment_id": "m25-y-ckpt-corr-baselines-qwen35-001",
+  "created_at": "2026-12-10T03:39:27.185837+00:00",
+  "target": "y_ckpt_corr",
+  "layers_detected": [
+    3,
+    7,
+    11,
+    15,
+    19,
+    23,
+    27,
+    31
+  ],
+  "train_checkpoints": 10216,
+  "cal_checkpoints": 4377,
+  "splits": {
+    "test_gsm8k": {
+      "length_pos_only": {
+        "n_features": 4,
+        "auroc": 0.8417,
+        "auroc_95ci": [
+          0.7976,
+          0.8887
+        ],
+        "auprc": 0.9644,
+        "within_root_auroc": 0.9589,
+        "within_root_groups": 139,
+        "brier_cal": 0.1045
+      },
+      "output_entropy_only": {
+        "n_features": 2,
+        "auroc": 0.582,
+        "auroc_95ci": [
+          0.5458,
+          0.6224
+        ],
+        "auprc": 0.8859,
+        "within_root_auroc": 0.6397,
+        "within_root_groups": 139,
+        "brier_cal": 0.132
+      },
+      "len_plus_out_ent": {
+        "n_features": 4,
+        "auroc": 0.8354,
+        "auroc_95ci": [
+          0.7902,
+          0.8825
+        ],
+        "auprc": 0.9635,
+        "within_root_auroc": 0.9579,
+        "within_root_groups": 139,
+        "brier_cal": 0.1062
+      },
+      "ch1_plan_c_pure": {
+        "n_features": 56,
+        "auroc": 0.8187,
+        "auroc_95ci": [
+          0.777,
+          0.8705
+        ],
+        "auprc": 0.9557,
+        "within_root_auroc": 0.9153,
+        "within_root_groups": 139,
+        "brier_cal": 0.097
+      },
+      "ch1_plan_c_plus_len": {
+        "n_features": 58,
+        "auroc": 0.8507,
+        "auroc_95ci": [
+          0.8077,
+          0.8948
+        ],
+        "auprc": 0.9659,
+        "within_root_auroc": 0.9476,
+        "within_root_groups": 139,
+        "brier_cal": 0.0937
+      },
+      "ch1_all4_plus_len": {
+        "n_features": 82,
+        "auroc": 0.8539,
+        "auroc_95ci": [
+          0.8108,
+          0.8975
+        ],
+        "auprc": 0.9667,
+        "within_root_auroc": 0.9421,
+        "within_root_groups": 139,
+        "brier_cal": 0.0936
+      },
+      "hidden_state_mlp_param_matched": {
+        "trainable_params": 1984796,
+        "single_model_mean_auroc": 0.8181,
+        "single_model_std_auroc": 0.0118,
+        "single_model_within_root_auroc": 0.8927,
+        "single_model_brier_cal": 0.0975,
+        "ensemble_auroc": 0.8425,
+        "ensemble_auroc_95ci": [
+          0.8077,
+          0.8802
+        ],
+        "ensemble_within_root_auroc": 0.9153,
+        "ensemble_within_root_groups": 139,
+        "ensemble_brier_cal": 0.0946
+      }
+    },
+    "test_math500": {
+      "length_pos_only": {
+        "n_features": 4,
+        "auroc": 0.7885,
+        "auroc_95ci": [
+          0.757,
+          0.8215
+        ],
+        "auprc": 0.8951,
+        "within_root_auroc": 0.9662,
+        "within_root_groups": 344,
+        "brier_cal": 0.156
+      },
+      "output_entropy_only": {
+        "n_features": 2,
+        "auroc": 0.5205,
+        "auroc_95ci": [
+          0.5046,
+          0.5371
+        ],
+        "auprc": 0.7545,
+        "within_root_auroc": 0.5579,
+        "within_root_groups": 344,
+        "brier_cal": 0.1907
+      },
+      "len_plus_out_ent": {
+        "n_features": 4,
+        "auroc": 0.7704,
+        "auroc_95ci": [
+          0.7417,
+          0.8008
+        ],
+        "auprc": 0.8881,
+        "within_root_auroc": 0.9634,
+        "within_root_groups": 344,
+        "brier_cal": 0.1618
+      },
+      "ch1_plan_c_pure": {
+        "n_features": 56,
+        "auroc": 0.7686,
+        "auroc_95ci": [
+          0.7391,
+          0.7996
+        ],
+        "auprc": 0.8823,
+        "within_root_auroc": 0.9064,
+        "within_root_groups": 344,
+        "brier_cal": 0.1533
+      },
+      "ch1_plan_c_plus_len": {
+        "n_features": 58,
+        "auroc": 0.7815,
+        "auroc_95ci": [
+          0.7509,
+          0.8148
+        ],
+        "auprc": 0.8927,
+        "within_root_auroc": 0.9217,
+        "within_root_groups": 344,
+        "brier_cal": 0.1525
+      },
+      "ch1_all4_plus_len": {
+        "n_features": 82,
+        "auroc": 0.7792,
+        "auroc_95ci": [
+          0.7486,
+          0.8124
+        ],
+        "auprc": 0.8919,
+        "within_root_auroc": 0.9188,
+        "within_root_groups": 344,
+        "brier_cal": 0.153
+      },
+      "hidden_state_mlp_param_matched": {
+        "trainable_params": 1984796,
+        "single_model_mean_auroc": 0.7357,
+        "single_model_std_auroc": 0.0015,
+        "single_model_within_root_auroc": 0.827,
+        "single_model_brier_cal": 0.1667,
+        "ensemble_auroc": 0.7457,
+        "ensemble_auroc_95ci": [
+          0.7177,
+          0.7738
+        ],
+        "ensemble_within_root_auroc": 0.8438,
+        "ensemble_within_root_groups": 344,
+        "ensemble_brier_cal": 0.1634
+      }
+    },
+    "test_aime": {
+      "length_pos_only": {
+        "n_features": 4,
+        "auroc": 0.7879,
+        "auroc_95ci": [
+          0.7446,
+          0.8302
+        ],
+        "auprc": 0.5843,
+        "within_root_auroc": 0.9404,
+        "within_root_groups": 37,
+        "brier_cal": 0.2776
+      },
+      "output_entropy_only": {
+        "n_features": 2,
+        "auroc": 0.5048,
+        "auroc_95ci": [
+          0.4808,
+          0.528
+        ],
+        "auprc": 0.268,
+        "within_root_auroc": 0.4982,
+        "within_root_groups": 37,
+        "brier_cal": 0.4268
+      },
+      "len_plus_out_ent": {
+        "n_features": 4,
+        "auroc": 0.7547,
+        "auroc_95ci": [
+          0.728,
+          0.7837
+        ],
+        "auprc": 0.5469,
+        "within_root_auroc": 0.9301,
+        "within_root_groups": 37,
+        "brier_cal": 0.3119
+      },
+      "ch1_plan_c_pure": {
+        "n_features": 56,
+        "auroc": 0.8186,
+        "auroc_95ci": [
+          0.7835,
+          0.8497
+        ],
+        "auprc": 0.6403,
+        "within_root_auroc": 0.8167,
+        "within_root_groups": 37,
+        "brier_cal": 0.2249
+      },
+      "ch1_plan_c_plus_len": {
+        "n_features": 58,
+        "auroc": 0.828,
+        "auroc_95ci": [
+          0.7931,
+          0.86
+        ],
+        "auprc": 0.6762,
+        "within_root_auroc": 0.8282,
+        "within_root_groups": 37,
+        "brier_cal": 0.2154
+      },
+      "ch1_all4_plus_len": {
+        "n_features": 82,
+        "auroc": 0.8314,
+        "auroc_95ci": [
+          0.7962,
+          0.8622
+        ],
+        "auprc": 0.684,
+        "within_root_auroc": 0.8251,
+        "within_root_groups": 37,
+        "brier_cal": 0.2137
+      },
+      "hidden_state_mlp_param_matched": {
+        "trainable_params": 1984796,
+        "single_model_mean_auroc": 0.7876,
+        "single_model_std_auroc": 0.0053,
+        "single_model_within_root_auroc": 0.734,
+        "single_model_brier_cal": 0.2337,
+        "ensemble_auroc": 0.8038,
+        "ensemble_auroc_95ci": [
+          0.7632,
+          0.8405
+        ],
+        "ensemble_within_root_auroc": 0.7497,
+        "ensemble_within_root_groups": 37,
+        "ensemble_brier_cal": 0.2296
+      }
+    }
+  }
+}
