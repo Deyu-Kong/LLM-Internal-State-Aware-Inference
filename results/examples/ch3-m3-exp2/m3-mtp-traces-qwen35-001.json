@@ -1,0 +1,123 @@
+{
+  "status": "success",
+  "experiment_id": "m3-mtp-traces-qwen35-001",
+  "started_at": "2026-12-10T05:57:40.159028+00:00",
+  "finished_at": "2026-12-10T06:02:11.712688+00:00",
+  "gpu": {
+    "physical_index": 3,
+    "uuid": "GPU-860f949a-7709-0357-5681-d784e5abea66",
+    "name": "NVIDIA RTX A6000",
+    "driver": "535.129.03",
+    "memory_used_mib": 2,
+    "memory_free_mib": 48674
+  },
+  "model": "/data1/kdy/LLMs/Qwen3.5-9B",
+  "k_max": 5,
+  "max_tokens": 384,
+  "load_seconds": 44.52,
+  "cross_split_root_overlap": 0,
+  "splits": {
+    "train": {
+      "total_rounds": 3993,
+      "total_drafts_submitted": 19965,
+      "total_drafts_accepted": 14544,
+      "mean_k_selected": 5.0,
+      "acceptance_rate": 0.7285,
+      "mean_tokens_per_round": 4.6424,
+      "k_histogram": {
+        "5": 3993
+      },
+      "controller_ms_total": 1968.06,
+      "controller_ms_per_round": 0.4929,
+      "fallback_bypass_rounds": 0,
+      "n_prompts": 48,
+      "n_rounds_logged": 3945,
+      "wall_seconds": 86.95
+    },
+    "calibration": {
+      "total_rounds": 1631,
+      "total_drafts_submitted": 8155,
+      "total_drafts_accepted": 6033,
+      "mean_k_selected": 5.0,
+      "acceptance_rate": 0.7398,
+      "mean_tokens_per_round": 4.699,
+      "k_histogram": {
+        "5": 1631
+      },
+      "controller_ms_total": 435.58,
+      "controller_ms_per_round": 0.2671,
+      "fallback_bypass_rounds": 0,
+      "n_prompts": 20,
+      "n_rounds_logged": 1611,
+      "wall_seconds": 41.15
+    },
+    "test_gsm8k": {
+      "total_rounds": 1038,
+      "total_drafts_submitted": 5190,
+      "total_drafts_accepted": 3599,
+      "mean_k_selected": 5.0,
+      "acceptance_rate": 0.6934,
+      "mean_tokens_per_round": 4.4672,
+      "k_histogram": {
+        "5": 1038
+      },
+      "controller_ms_total": 259.31,
+      "controller_ms_per_round": 0.2498,
+      "fallback_bypass_rounds": 0,
+      "n_prompts": 12,
+      "n_rounds_logged": 1026,
+      "wall_seconds": 22.79
+    },
+    "test_math500": {
+      "total_rounds": 1001,
+      "total_drafts_submitted": 5005,
+      "total_drafts_accepted": 3632,
+      "mean_k_selected": 5.0,
+      "acceptance_rate": 0.7257,
+      "mean_tokens_per_round": 4.6284,
+      "k_histogram": {
+        "5": 1001
+      },
+      "controller_ms_total": 244.86,
+      "controller_ms_per_round": 0.2446,
+      "fallback_bypass_rounds": 0,
+      "n_prompts": 12,
+      "n_rounds_logged": 989,
+      "wall_seconds": 21.31
+    },
+    "test_aime": {
+      "total_rounds": 1029,
+      "total_drafts_submitted": 5145,
+      "total_drafts_accepted": 3604,
+      "mean_k_selected": 5.0,
+      "acceptance_rate": 0.7005,
+      "mean_tokens_per_round": 4.5024,
+      "k_histogram": {
+        "5": 1029
+      },
+      "controller_ms_total": 256.03,
+      "controller_ms_per_round": 0.2488,
+      "fallback_bypass_rounds": 0,
+      "n_prompts": 12,
+      "n_rounds_logged": 1017,
+      "wall_seconds": 22.85
+    },
+    "test_humaneval": {
+      "total_rounds": 1028,
+      "total_drafts_submitted": 5140,
+      "total_drafts_accepted": 3594,
+      "mean_k_selected": 5.0,
+      "acceptance_rate": 0.6992,
+      "mean_tokens_per_round": 4.4961,
+      "k_histogram": {
+        "5": 1028
+      },
+      "controller_ms_total": 257.29,
+      "controller_ms_per_round": 0.2503,
+      "fallback_bypass_rounds": 0,
+      "n_prompts": 12,
+      "n_rounds_logged": 1016,
+      "wall_seconds": 22.2
+    }
+  }
+}

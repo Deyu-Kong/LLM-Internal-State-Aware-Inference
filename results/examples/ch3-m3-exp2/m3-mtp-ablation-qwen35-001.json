@@ -1,0 +1,730 @@
+{
+  "status": "success",
+  "experiment_id": "m3-mtp-ablation-qwen35-001",
+  "created_at": "2026-12-10T06:02:43.912930+00:00",
+  "split_rounds": {
+    "train": 3945,
+    "calibration": 1611,
+    "test_gsm8k": 1026,
+    "test_math500": 989,
+    "test_aime": 1017,
+    "test_humaneval": 1016
+  },
+  "pre_draft_eval": {
+    "target": "y_accepted_len >= 2 (pre-draft, before step 0)",
+    "test_all_auroc": 0.702,
+    "test_all_auroc_95ci": [
+      0.6785,
+      0.7236
+    ],
+    "test_all_brier": 0.1406
+  },
+  "ablation_by_pos": {
+    "pos_0": {
+      "train_pos_rate": 0.9376,
+      "test_all_pos_rate": 0.92,
+      "models": {
+        "history_only": {
+          "n_features": 6,
+          "test_all_auroc": 0.6635,
+          "test_all_auroc_95ci": [
+            0.6343,
+            0.6924
+          ],
+          "test_all_brier": 0.0724,
+          "per_domain": {
+            "test_gsm8k": {
+              "auroc": 0.6647,
+              "brier": 0.0896
+            },
+            "test_math500": {
+              "auroc": 0.6879,
+              "brier": 0.0658
+            },
+            "test_aime": {
+              "auroc": 0.6579,
+              "brier": 0.0595
+            },
+            "test_humaneval": {
+              "auroc": 0.6402,
+              "brier": 0.0744
+            }
+          }
+        },
+        "target_internal_only": {
+          "n_features": 6,
+          "test_all_auroc": 0.7347,
+          "test_all_auroc_95ci": [
+            0.7049,
+            0.7595
+          ],
+          "test_all_brier": 0.07,
+          "per_domain": {
+            "test_gsm8k": {
+              "auroc": 0.7385,
+              "brier": 0.0857
+            },
+            "test_math500": {
+              "auroc": 0.7563,
+              "brier": 0.0626
+            },
+            "test_aime": {
+              "auroc": 0.6984,
+              "brier": 0.0591
+            },
+            "test_humaneval": {
+              "auroc": 0.7314,
+              "brier": 0.0721
+            }
+          }
+        },
+        "internal_plus_history": {
+          "n_features": 12,
+          "test_all_auroc": 0.7394,
+          "test_all_auroc_95ci": [
+            0.7107,
+            0.7637
+          ],
+          "test_all_brier": 0.0697,
+          "per_domain": {
+            "test_gsm8k": {
+              "auroc": 0.7486,
+              "brier": 0.085
+            },
+            "test_math500": {
+              "auroc": 0.758,
+              "brier": 0.0625
+            },
+            "test_aime": {
+              "auroc": 0.7051,
+              "brier": 0.0587
+            },
+            "test_humaneval": {
+              "auroc": 0.73,
+              "brier": 0.0723
+            }
+          }
+        },
+        "draft_conf_only": {
+          "n_features": 3,
+          "test_all_auroc": 0.9385,
+          "test_all_auroc_95ci": [
+            0.9303,
+            0.9467
+          ],
+          "test_all_brier": 0.0529,
+          "per_domain": {
+            "test_gsm8k": {
+              "auroc": 0.9412,
+              "brier": 0.0607
+            },
+            "test_math500": {
+              "auroc": 0.9336,
+              "brier": 0.0509
+            },
+            "test_aime": {
+              "auroc": 0.9317,
+              "brier": 0.0473
+            },
+            "test_humaneval": {
+              "auroc": 0.9453,
+              "brier": 0.0525
+            }
+          }
+        },
+        "full_state_history_draft": {
+          "n_features": 15,
+          "test_all_auroc": 0.9398,
+          "test_all_auroc_95ci": [
+            0.9314,
+            0.9477
+          ],
+          "test_all_brier": 0.0521,
+          "per_domain": {
+            "test_gsm8k": {
+              "auroc": 0.9431,
+              "brier": 0.0599
+            },
+            "test_math500": {
+              "auroc": 0.9351,
+              "brier": 0.0503
+            },
+            "test_aime": {
+              "auroc": 0.9346,
+              "brier": 0.0462
+            },
+            "test_humaneval": {
+              "auroc": 0.9435,
+              "brier": 0.0518
+            }
+          }
+        }
+      }
+    },
+    "pos_1": {
+      "train_pos_rate": 0.8413,
+      "test_all_pos_rate": 0.8145,
+      "models": {
+        "history_only": {
+          "n_features": 6,
+          "test_all_auroc": 0.6277,
+          "test_all_auroc_95ci": [
+            0.6039,
+            0.6525
+          ],
+          "test_all_brier": 0.1472,
+          "per_domain": {
+            "test_gsm8k": {
+              "auroc": 0.6347,
+              "brier": 0.1576
+            },
+            "test_math500": {
+              "auroc": 0.6232,
+              "brier": 0.1423
+            },
+            "test_aime": {
+              "auroc": 0.6043,
+              "brier": 0.1408
+            },
+            "test_humaneval": {
+              "auroc": 0.6418,
+              "brier": 0.148
+            }
+          }
+        },
+        "target_internal_only": {
+          "n_features": 6,
+          "test_all_auroc": 0.6969,
+          "test_all_auroc_95ci": [
+            0.6754,
+            0.7162
+          ],
+          "test_all_brier": 0.1418,
+          "per_domain": {
+            "test_gsm8k": {
+              "auroc": 0.6982,
+              "brier": 0.1505
+            },
+            "test_math500": {
+              "auroc": 0.691,
+              "brier": 0.1385
+            },
+            "test_aime": {
+              "auroc": 0.6963,
+              "brier": 0.1339
+            },
+            "test_humaneval": {
+              "auroc": 0.6997,
+              "brier": 0.144
+            }
+          }
+        },
+        "internal_plus_history": {
+          "n_features": 12,
+          "test_all_auroc": 0.702,
+          "test_all_auroc_95ci": [
+            0.6785,
+            0.7236
+          ],
+          "test_all_brier": 0.1406,
+          "per_domain": {
+            "test_gsm8k": {
+              "auroc": 0.7054,
+              "brier": 0.1493
+            },
+            "test_math500": {
+              "auroc": 0.6886,
+              "brier": 0.1373
+            },
+            "test_aime": {
+              "auroc": 0.7017,
+              "brier": 0.1333
+            },
+            "test_humaneval": {
+              "auroc": 0.7101,
+              "brier": 0.1422
+            }
+          }
+        },
+        "draft_conf_only": {
+          "n_features": 3,
+          "test_all_auroc": 0.9002,
+          "test_all_auroc_95ci": [
+            0.8909,
+            0.9098
+          ],
+          "test_all_brier": 0.0969,
+          "per_domain": {
+            "test_gsm8k": {
+              "auroc": 0.8987,
+              "brier": 0.1018
+            },
+            "test_math500": {
+              "auroc": 0.8982,
+              "brier": 0.0956
+            },
+            "test_aime": {
+              "auroc": 0.9104,
+              "brier": 0.0895
+            },
+            "test_humaneval": {
+              "auroc": 0.8987,
+              "brier": 0.1004
+            }
+          }
+        },
+        "full_state_history_draft": {
+          "n_features": 15,
+          "test_all_auroc": 0.8989,
+          "test_all_auroc_95ci": [
+            0.8899,
+            0.9085
+          ],
+          "test_all_brier": 0.0963,
+          "per_domain": {
+            "test_gsm8k": {
+              "auroc": 0.8962,
+              "brier": 0.1016
+            },
+            "test_math500": {
+              "auroc": 0.8967,
+              "brier": 0.0952
+            },
+            "test_aime": {
+              "auroc": 0.9109,
+              "brier": 0.0886
+            },
+            "test_humaneval": {
+              "auroc": 0.896,
+              "brier": 0.0997
+            }
+          }
+        }
+      }
+    },
+    "pos_2": {
+      "train_pos_rate": 0.7374,
+      "test_all_pos_rate": 0.7095,
+      "models": {
+        "history_only": {
+          "n_features": 6,
+          "test_all_auroc": 0.621,
+          "test_all_auroc_95ci": [
+            0.597,
+            0.6431
+          ],
+          "test_all_brier": 0.1997,
+          "per_domain": {
+            "test_gsm8k": {
+              "auroc": 0.6223,
+              "brier": 0.2062
+            },
+            "test_math500": {
+              "auroc": 0.6061,
+              "brier": 0.1901
+            },
+            "test_aime": {
+              "auroc": 0.6018,
+              "brier": 0.2058
+            },
+            "test_humaneval": {
+              "auroc": 0.6436,
+              "brier": 0.1965
+            }
+          }
+        },
+        "target_internal_only": {
+          "n_features": 6,
+          "test_all_auroc": 0.6807,
+          "test_all_auroc_95ci": [
+            0.6576,
+            0.7031
+          ],
+          "test_all_brier": 0.1906,
+          "per_domain": {
+            "test_gsm8k": {
+              "auroc": 0.6889,
+              "brier": 0.1949
+            },
+            "test_math500": {
+              "auroc": 0.6692,
+              "brier": 0.1814
+            },
+            "test_aime": {
+              "auroc": 0.6512,
+              "brier": 0.1998
+            },
+            "test_humaneval": {
+              "auroc": 0.7097,
+              "brier": 0.1861
+            }
+          }
+        },
+        "internal_plus_history": {
+          "n_features": 12,
+          "test_all_auroc": 0.6825,
+          "test_all_auroc_95ci": [
+            0.6586,
+            0.7048
+          ],
+          "test_all_brier": 0.1899,
+          "per_domain": {
+            "test_gsm8k": {
+              "auroc": 0.6936,
+              "brier": 0.1936
+            },
+            "test_math500": {
+              "auroc": 0.6672,
+              "brier": 0.1816
+            },
+            "test_aime": {
+              "auroc": 0.653,
+              "brier": 0.1989
+            },
+            "test_humaneval": {
+              "auroc": 0.7094,
+              "brier": 0.1853
+            }
+          }
+        },
+        "draft_conf_only": {
+          "n_features": 3,
+          "test_all_auroc": 0.8899,
+          "test_all_auroc_95ci": [
+            0.8791,
+            0.8995
+          ],
+          "test_all_brier": 0.1224,
+          "per_domain": {
+            "test_gsm8k": {
+              "auroc": 0.8987,
+              "brier": 0.119
+            },
+            "test_math500": {
+              "auroc": 0.9011,
+              "brier": 0.1124
+            },
+            "test_aime": {
+              "auroc": 0.8829,
+              "brier": 0.1272
+            },
+            "test_humaneval": {
+              "auroc": 0.875,
+              "brier": 0.1308
+            }
+          }
+        },
+        "full_state_history_draft": {
+          "n_features": 15,
+          "test_all_auroc": 0.8895,
+          "test_all_auroc_95ci": [
+            0.878,
+            0.899
+          ],
+          "test_all_brier": 0.1222,
+          "per_domain": {
+            "test_gsm8k": {
+              "auroc": 0.899,
+              "brier": 0.1185
+            },
+            "test_math500": {
+              "auroc": 0.9007,
+              "brier": 0.112
+            },
+            "test_aime": {
+              "auroc": 0.8836,
+              "brier": 0.1264
+            },
+            "test_humaneval": {
+              "auroc": 0.8731,
+              "brier": 0.1316
+            }
+          }
+        }
+      }
+    },
+    "pos_3": {
+      "train_pos_rate": 0.6286,
+      "test_all_pos_rate": 0.6104,
+      "models": {
+        "history_only": {
+          "n_features": 6,
+          "test_all_auroc": 0.626,
+          "test_all_auroc_95ci": [
+            0.6011,
+            0.6501
+          ],
+          "test_all_brier": 0.2282,
+          "per_domain": {
+            "test_gsm8k": {
+              "auroc": 0.621,
+              "brier": 0.2288
+            },
+            "test_math500": {
+              "auroc": 0.6084,
+              "brier": 0.2228
+            },
+            "test_aime": {
+              "auroc": 0.5939,
+              "brier": 0.2376
+            },
+            "test_humaneval": {
+              "auroc": 0.6693,
+              "brier": 0.2233
+            }
+          }
+        },
+        "target_internal_only": {
+          "n_features": 6,
+          "test_all_auroc": 0.6761,
+          "test_all_auroc_95ci": [
+            0.6526,
+            0.6995
+          ],
+          "test_all_brier": 0.2181,
+          "per_domain": {
+            "test_gsm8k": {
+              "auroc": 0.6655,
+              "brier": 0.2207
+            },
+            "test_math500": {
+              "auroc": 0.6633,
+              "brier": 0.212
+            },
+            "test_aime": {
+              "auroc": 0.6538,
+              "brier": 0.227
+            },
+            "test_humaneval": {
+              "auroc": 0.7175,
+              "brier": 0.2123
+            }
+          }
+        },
+        "internal_plus_history": {
+          "n_features": 12,
+          "test_all_auroc": 0.6776,
+          "test_all_auroc_95ci": [
+            0.6518,
+            0.7024
+          ],
+          "test_all_brier": 0.2172,
+          "per_domain": {
+            "test_gsm8k": {
+              "auroc": 0.6781,
+              "brier": 0.2178
+            },
+            "test_math500": {
+              "auroc": 0.6555,
+              "brier": 0.214
+            },
+            "test_aime": {
+              "auroc": 0.6452,
+              "brier": 0.2281
+            },
+            "test_humaneval": {
+              "auroc": 0.7223,
+              "brier": 0.2089
+            }
+          }
+        },
+        "draft_conf_only": {
+          "n_features": 3,
+          "test_all_auroc": 0.8797,
+          "test_all_auroc_95ci": [
+            0.8682,
+            0.8912
+          ],
+          "test_all_brier": 0.1386,
+          "per_domain": {
+            "test_gsm8k": {
+              "auroc": 0.8882,
+              "brier": 0.1329
+            },
+            "test_math500": {
+              "auroc": 0.8908,
+              "brier": 0.1316
+            },
+            "test_aime": {
+              "auroc": 0.8656,
+              "brier": 0.1467
+            },
+            "test_humaneval": {
+              "auroc": 0.8748,
+              "brier": 0.143
+            }
+          }
+        },
+        "full_state_history_draft": {
+          "n_features": 15,
+          "test_all_auroc": 0.8796,
+          "test_all_auroc_95ci": [
+            0.8685,
+            0.8909
+          ],
+          "test_all_brier": 0.1383,
+          "per_domain": {
+            "test_gsm8k": {
+              "auroc": 0.8889,
+              "brier": 0.1324
+            },
+            "test_math500": {
+              "auroc": 0.8891,
+              "brier": 0.132
+            },
+            "test_aime": {
+              "auroc": 0.8657,
+              "brier": 0.1467
+            },
+            "test_humaneval": {
+              "auroc": 0.8759,
+              "brier": 0.1421
+            }
+          }
+        }
+      }
+    },
+    "pos_4": {
+      "train_pos_rate": 0.5417,
+      "test_all_pos_rate": 0.5101,
+      "models": {
+        "history_only": {
+          "n_features": 6,
+          "test_all_auroc": 0.6224,
+          "test_all_auroc_95ci": [
+            0.597,
+            0.645
+          ],
+          "test_all_brier": 0.2399,
+          "per_domain": {
+            "test_gsm8k": {
+              "auroc": 0.6074,
+              "brier": 0.2422
+            },
+            "test_math500": {
+              "auroc": 0.6009,
+              "brier": 0.2402
+            },
+            "test_aime": {
+              "auroc": 0.5901,
+              "brier": 0.2471
+            },
+            "test_humaneval": {
+              "auroc": 0.6772,
+              "brier": 0.2302
+            }
+          }
+        },
+        "target_internal_only": {
+          "n_features": 6,
+          "test_all_auroc": 0.6697,
+          "test_all_auroc_95ci": [
+            0.6474,
+            0.6919
+          ],
+          "test_all_brier": 0.23,
+          "per_domain": {
+            "test_gsm8k": {
+              "auroc": 0.645,
+              "brier": 0.2346
+            },
+            "test_math500": {
+              "auroc": 0.6774,
+              "brier": 0.2243
+            },
+            "test_aime": {
+              "auroc": 0.6446,
+              "brier": 0.2383
+            },
+            "test_humaneval": {
+              "auroc": 0.71,
+              "brier": 0.2226
+            }
+          }
+        },
+        "internal_plus_history": {
+          "n_features": 12,
+          "test_all_auroc": 0.6703,
+          "test_all_auroc_95ci": [
+            0.6469,
+            0.6944
+          ],
+          "test_all_brier": 0.2291,
+          "per_domain": {
+            "test_gsm8k": {
+              "auroc": 0.6563,
+              "brier": 0.2319
+            },
+            "test_math500": {
+              "auroc": 0.6608,
+              "brier": 0.2279
+            },
+            "test_aime": {
+              "auroc": 0.6387,
+              "brier": 0.2385
+            },
+            "test_humaneval": {
+              "auroc": 0.7173,
+              "brier": 0.2181
+            }
+          }
+        },
+        "draft_conf_only": {
+          "n_features": 3,
+          "test_all_auroc": 0.8783,
+          "test_all_auroc_95ci": [
+            0.8662,
+            0.8904
+          ],
+          "test_all_brier": 0.1431,
+          "per_domain": {
+            "test_gsm8k": {
+              "auroc": 0.881,
+              "brier": 0.1411
+            },
+            "test_math500": {
+              "auroc": 0.8931,
+              "brier": 0.1361
+            },
+            "test_aime": {
+              "auroc": 0.8594,
+              "brier": 0.1505
+            },
+            "test_humaneval": {
+              "auroc": 0.8784,
+              "brier": 0.1446
+            }
+          }
+        },
+        "full_state_history_draft": {
+          "n_features": 15,
+          "test_all_auroc": 0.8773,
+          "test_all_auroc_95ci": [
+            0.8651,
+            0.8897
+          ],
+          "test_all_brier": 0.1433,
+          "per_domain": {
+            "test_gsm8k": {
+              "auroc": 0.8802,
+              "brier": 0.1413
+            },
+            "test_math500": {
+              "auroc": 0.8906,
+              "brier": 0.137
+            },
+            "test_aime": {
+              "auroc": 0.8578,
+              "brier": 0.1513
+            },
+            "test_humaneval": {
+              "auroc": 0.8794,
+              "brier": 0.1435
+            }
+          }
+        }
+      }
+    }
+  },
+  "exported_models_path": "results/runs/ch3-m3-exp2/m3-mtp-ablation-qwen35-001/models_exp2_qwen35_mtp.json"
+}

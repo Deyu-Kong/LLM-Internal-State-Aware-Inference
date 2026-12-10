@@ -1,0 +1,113 @@
+{
+  "status": "success",
+  "experiment_id": "m3-exp4-joint-2x2-qwen35-mtp-001",
+  "started_at": "2026-12-10T06:22:54.951855+00:00",
+  "finished_at": "2026-12-10T06:34:40.139032+00:00",
+  "gpu": {
+    "physical_index": 2,
+    "uuid": "GPU-8ed8fdd7-cd60-7271-c8e8-1684f55cd9ea",
+    "name": "NVIDIA RTX A6000",
+    "driver": "535.129.03",
+    "memory_used_mib": 2,
+    "memory_free_mib": 48674
+  },
+  "model": "/data1/kdy/LLMs/Qwen3.5-9B",
+  "mtp_k": 4,
+  "n_prompts_per_dataset": 32,
+  "max_thinking_cap": 2048,
+  "protocol_note": "2x2 precomputed Dual-Gate budget replay on unified Qwen3.5-9B + Native MTP engine (enforce_eager=True), explicitly including 22.34 ms/call single-model probe overhead.",
+  "datasets": {
+    "test_gsm8k": {
+      "cell_00_vanilla_full": {
+        "n_prompts": 32,
+        "total_output_tokens": 53976,
+        "engine_gen_seconds": 109.694,
+        "probe_overhead_seconds": 0.0,
+        "total_wall_seconds": 109.694,
+        "effective_throughput_tok_per_s": 492.06,
+        "mean_tpot_ms_per_tok": 2.032
+      },
+      "cell_10_vanilla_dualgate": {
+        "n_prompts": 32,
+        "total_output_tokens": 33524,
+        "engine_gen_seconds": 90.648,
+        "probe_overhead_seconds": 0.76,
+        "total_wall_seconds": 91.408,
+        "effective_throughput_tok_per_s": 366.75,
+        "mean_tpot_ms_per_tok": 2.727
+      },
+      "cell_01_mtp_full": {
+        "n_prompts": 32,
+        "total_output_tokens": 52651,
+        "engine_gen_seconds": 45.148,
+        "probe_overhead_seconds": 0.0,
+        "total_wall_seconds": 45.148,
+        "effective_throughput_tok_per_s": 1166.2,
+        "mean_tpot_ms_per_tok": 0.857
+      },
+      "cell_11_mtp_dualgate": {
+        "n_prompts": 32,
+        "total_output_tokens": 33378,
+        "engine_gen_seconds": 37.571,
+        "probe_overhead_seconds": 0.76,
+        "total_wall_seconds": 38.331,
+        "effective_throughput_tok_per_s": 870.78,
+        "mean_tpot_ms_per_tok": 1.148
+      },
+      "synergy_summary": {
+        "speedup_seq_only_x": 1.2,
+        "speedup_step_only_x": 2.43,
+        "speedup_joint_x": 2.862,
+        "naive_product_x": 2.916,
+        "coupling_efficiency_eta": 0.981,
+        "token_saving_pct": 38.16
+      }
+    },
+    "test_math500": {
+      "cell_00_vanilla_full": {
+        "n_prompts": 32,
+        "total_output_tokens": 68876,
+        "engine_gen_seconds": 99.449,
+        "probe_overhead_seconds": 0.0,
+        "total_wall_seconds": 99.449,
+        "effective_throughput_tok_per_s": 692.58,
+        "mean_tpot_ms_per_tok": 1.444
+      },
+      "cell_10_vanilla_dualgate": {
+        "n_prompts": 32,
+        "total_output_tokens": 57206,
+        "engine_gen_seconds": 110.226,
+        "probe_overhead_seconds": 0.514,
+        "total_wall_seconds": 110.74,
+        "effective_throughput_tok_per_s": 516.58,
+        "mean_tpot_ms_per_tok": 1.936
+      },
+      "cell_01_mtp_full": {
+        "n_prompts": 32,
+        "total_output_tokens": 69404,
+        "engine_gen_seconds": 45.811,
+        "probe_overhead_seconds": 0.0,
+        "total_wall_seconds": 45.811,
+        "effective_throughput_tok_per_s": 1515.01,
+        "mean_tpot_ms_per_tok": 0.66
+      },
+      "cell_11_mtp_dualgate": {
+        "n_prompts": 32,
+        "total_output_tokens": 57206,
+        "engine_gen_seconds": 42.379,
+        "probe_overhead_seconds": 0.514,
+        "total_wall_seconds": 42.893,
+        "effective_throughput_tok_per_s": 1333.68,
+        "mean_tpot_ms_per_tok": 0.75
+      },
+      "synergy_summary": {
+        "speedup_seq_only_x": 0.898,
+        "speedup_step_only_x": 2.171,
+        "speedup_joint_x": 2.319,
+        "naive_product_x": 1.95,
+        "coupling_efficiency_eta": 1.189,
+        "token_saving_pct": 16.94
+      }
+    }
+  }
+}
