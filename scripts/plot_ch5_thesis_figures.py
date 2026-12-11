@@ -488,93 +488,131 @@ def plot_fig5_exp4_synergy(out_dir: Path, preview_dir: Path | None) -> None:
 
 
 def plot_fig6_exp3_pareto(out_dir: Path, preview_dir: Path | None) -> None:
-    """Fig 6: Exp-3 Accuracy vs Total Tokens Pareto frontier across GSM8K, MATH-500, AIME."""
-    fig, axes = plt.subplots(1, 3, figsize=(12.2, 4.05))
+    """Fig 6: 2x2 Four-Domain Accuracy/pass@1 vs Total Tokens Pareto (GSM8K, MATH-500, AIME, HumanEval)."""
+    fig, axes_2d = plt.subplots(2, 2, figsize=(11.4, 7.2))
+    axes = axes_2d.flatten()
 
-    panels = [
+    math_panels = [
         (
-            "GSM8K（简单数学，200题）",
+            "(a) GSM8K（简单数学，200 题）",
             4433,
             93.5,
-            [(930, 89.0, "1K"), (1810, 95.0, "2K"), (3051, 95.5, "4K")],
+            [(930, 89.0), (1810, 95.0), (3051, 95.5)],
             [(712, 95.0), (847, 96.0), (1019, 96.5)],
             (1054, 92.0),
             (733, 92.5),
             (1232, 96.0),
-            (85.5, 98.5),
+            (86.5, 98.5),
         ),
         (
-            "MATH-500（混合难度，500题）",
+            "(b) MATH-500（混合难度，500 题）",
             6245,
             86.0,
-            [(837, 59.6, "1K"), (1868, 73.0, "2K"), (3591, 83.6, "4K")],
+            [(837, 59.6), (1868, 73.0), (3591, 83.6)],
             [(2059, 87.0), (2402, 88.8), (2896, 89.6)],
             (2519, 82.2),
             (2283, 83.7),
             (3449, 87.6),
-            (54.0, 93.0),
+            (54.0, 93.5),
         ),
         (
-            "AIME（竞赛难题，240轨）",
+            "(c) AIME（零样本竞赛难题，240 轨）",
             8155,
             46.7,
-            [(667, 0.8, "1K"), (1811, 13.3, "2K"), (3862, 27.9, "4K")],
+            [(667, 0.8), (1811, 13.3), (3862, 27.9)],
             [(6117, 43.8), (6203, 46.2), (6446, 47.1)],
             (5539, 38.3),
             (6151, 41.9),
             (6973, 48.1),
-            (-3.0, 59.5),
+            (-3.0, 58.0),
         ),
     ]
 
-    for idx, (ax, (title, ref_tok, ref_acc, s1_pts, deer_pts, ch1_pt, bal_pt, cons_pt, ylim)) in enumerate(zip(axes, panels)):
-        ax.axhline(ref_acc, color=C_GRAY, ls="--", lw=1.2, label="满预算参考线（8192）")
+    for idx, (ax, (title, ref_tok, ref_acc, s1_pts, deer_pts, ch1_pt, bal_pt, cons_pt, ylim)) in enumerate(
+        zip(axes[:3], math_panels)
+    ):
+        ax.axhline(ref_acc, color=C_GRAY, ls="--", lw=1.2, label="满预算参考线（8192 / Full）")
         ax.scatter([ref_tok], [ref_acc], marker="s", s=65, color=C_GRAY, zorder=4)
 
-        # s1 static budget curve
         s1_x, s1_y = [p[0] for p in s1_pts], [p[1] for p in s1_pts]
-        ax.plot(s1_x, s1_y, marker="v", lw=1.8, ls=":", color=C_CORAL, markersize=6, label="静态预算 s1（1K/2K/4K）")
+        ax.plot(s1_x, s1_y, marker="v", lw=1.9, ls=":", color=C_CORAL, markersize=6, label="静态预算 s1（1K/2K/4K）")
 
-        # Faithful DEER curve
         dx, dy = [p[0] for p in deer_pts], [p[1] for p in deer_pts]
-        ax.plot(dx, dy, marker="D", lw=1.8, color=C_AMBER, markersize=5.5, label="忠实 DEER（τ=.90/.95/.99）")
+        ax.plot(dx, dy, marker="D", lw=1.9, color=C_AMBER, markersize=5.8, label="忠实 DEER（τ=.90/.95/.99）")
 
-        # Ch1-Only
-        ax.scatter([ch1_pt[0]], [ch1_pt[1]], marker="X", s=75, color=C_PURPLE, zorder=5, label="仅门控一（无核验）")
-
-        # Ours Dual-Gate (Balanced & Conservative Single-Model)
+        ax.scatter([ch1_pt[0]], [ch1_pt[1]], marker="X", s=78, color=C_PURPLE, zorder=5, label="仅门控一（无核验）")
         ax.scatter([bal_pt[0]], [bal_pt[1]], marker="o", s=85, color=C_TEAL, edgecolor="white", lw=0.8, zorder=6, label="本文双门控·均衡档")
-        ax.scatter([cons_pt[0]], [cons_pt[1]], marker="*", s=200, color=C_NAVY, edgecolor="white", lw=0.6, zorder=7, label="本文双门控·保守档（单模型）")
+        ax.scatter([cons_pt[0]], [cons_pt[1]], marker="*", s=220, color=C_NAVY, edgecolor="white", lw=0.6, zorder=7, label="本文双门控·保守档 / 思考段早停")
 
-        # Clean annotation for conservative ours
-        dx_off = 120 if idx < 2 else -180
-        ha_align = "left" if idx < 2 else "right"
-        y_off = 0.7 if idx == 0 else (1.5 if idx == 1 else 2.2)
-        ax.annotate(
-            f"本文保守档\n{cons_pt[1]:.1f}%",
-            xy=cons_pt,
-            xytext=(cons_pt[0] + dx_off, cons_pt[1] + y_off),
-            fontsize=8.2,
-            color=C_NAVY,
-            fontweight="bold",
-            ha=ha_align,
-        )
+        if idx == 0:
+            ax.annotate("本文保守档\n96.0% (-72%)", xy=cons_pt, xytext=(1550, 96.4),
+                        arrowprops=dict(arrowstyle="->", color=C_NAVY, lw=1.0), fontsize=8.4, color=C_NAVY, fontweight="bold")
+        elif idx == 1:
+            ax.annotate("本文保守档\n87.6% (-45%)", xy=cons_pt, xytext=(3900, 88.2),
+                        arrowprops=dict(arrowstyle="->", color=C_NAVY, lw=1.0), fontsize=8.4, color=C_NAVY, fontweight="bold")
+        else:
+            ax.annotate("本文保守档 48.1%\n（反超 DEER 46.2%，零回滚）", xy=cons_pt, xytext=(4200, 51.0),
+                        arrowprops=dict(arrowstyle="->", color=C_NAVY, lw=1.1), fontsize=8.4, color=C_NAVY, fontweight="bold")
 
         ax.set_title(title)
         ax.set_xlabel("平均总生成词元数（越靠左越省）")
-        if idx == 0:
-            ax.set_ylabel("最终答案准确率（%，越高越好）")
+        if idx in (0, 2):
+            ax.set_ylabel("准确率 / 单测 pass@1（%）")
         ax.set_ylim(*ylim)
 
+    # (d) HumanEval 164 Code Generation Real Thinking Early-Stop Pareto
+    ax4 = axes[3]
+    he_ref_tok, he_ref_p1 = 1207.5, 93.90
+    he_pts = [
+        (509.1, 93.29, "256 (-58%)"),
+        (623.3, 93.90, "384 (-48%)"),
+        (740.1, 96.95, "512 (-39%)"),
+        (862.7, 94.51, "768 (-29%)"),
+    ]
+    ax4.axhline(he_ref_p1, color=C_GRAY, ls="--", lw=1.2)
+    ax4.scatter([he_ref_tok], [he_ref_p1], marker="s", s=70, color=C_GRAY, zorder=4)
+    ax4.text(he_ref_tok - 15, he_ref_p1 - 1.15, "自然闭合\n93.90%", ha="right", va="top", fontsize=8.2, color=C_GRAY, fontweight="bold")
+
+    hx = [p[0] for p in he_pts]
+    hy = [p[1] for p in he_pts]
+    ax4.plot(hx, hy, lw=2.0, color=C_NAVY, alpha=0.85, zorder=5)
+    ax4.scatter(hx, hy, marker="*", s=200, color=C_NAVY, edgecolor="white", lw=0.6, zorder=6)
+
+    # Highlight best point (512 -> 96.95%) and zero-drop (384 -> 93.90%)
+    ax4.annotate("上限 512：96.95%\n(总词元 -38.7%, +3.05 pp)", xy=(740.1, 96.95), xytext=(810, 97.6),
+                 arrowprops=dict(arrowstyle="->", color=C_NAVY, lw=1.1), fontsize=8.3, color=C_NAVY, fontweight="bold")
+    ax4.annotate("上限 384：93.90%\n(总词元 -48.4%, 零掉点)", xy=(623.3, 93.90), xytext=(455, 96.3),
+                 arrowprops=dict(arrowstyle="->", color=C_TEAL, lw=1.0), fontsize=8.1, color=C_TEAL, fontweight="bold")
+    ax4.text(509.1, 92.65, "上限 256\n93.29%", ha="center", va="top", fontsize=8.0, color=C_NAVY)
+
+    # Explicit N/A callout for DEER on open code generation
+    ax4.text(
+        0.50,
+        0.13,
+        "注：DEER 需在每处反思点生成完整试探答案再回滚，\n难以适配开放代码生成；本文思考段护栏代码区误触发 0.0%",
+        transform=ax4.transAxes,
+        ha="center",
+        va="center",
+        fontsize=8.3,
+        color=C_CORAL,
+        fontweight="bold",
+        bbox=dict(boxstyle="round,pad=0.38", facecolor="#FDEDEC", edgecolor=C_CORAL, alpha=0.92),
+    )
+
+    ax4.set_title("(d) HumanEval（开放代码单测，164 题，零代码截断）")
+    ax4.set_xlabel("平均总生成词元数（思考 + 完整代码）")
+    ax4.set_xlim(430, 1280)
+    ax4.set_ylim(89.5, 99.4)
+
     handles, labels = axes[0].get_legend_handles_labels()
-    fig.legend(handles, labels, loc="lower center", bbox_to_anchor=(0.5, -0.06), ncol=4, fontsize=8.6, frameon=True)
-    fig.tight_layout(rect=[0, 0.06, 1, 1], w_pad=1.6)
+    fig.legend(handles, labels, loc="lower center", bbox_to_anchor=(0.5, -0.02), ncol=3, fontsize=8.9, frameon=True)
+    fig.tight_layout(rect=[0, 0.06, 1, 1], h_pad=2.0, w_pad=1.8)
     save_fig(fig, out_dir / "ch5_fig6_exp3_pareto.pdf", preview_dir)
 
 
-def plot_fig7_exp3_levels_humaneval(out_dir: Path, preview_dir: Path | None) -> None:
-    """Fig 7: MATH-500 Level 1-5 adaptive elasticity & HumanEval 164 real thinking early-stop pass@1."""
-    fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(11.4, 4.15), gridspec_kw={"width_ratios": [1.15, 1.0]})
+def plot_fig7_exp3_levels_overhead(out_dir: Path, preview_dir: Path | None) -> None:
+    """Fig 7: MATH-500 Level 1-5 adaptive elasticity & DEER vs Dual-Gate verification overhead (8.8x-64x)."""
+    fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(11.4, 4.2), gridspec_kw={"width_ratios": [1.12, 1.0]})
 
     # (a) MATH-500 Level 1-5 average thinking tokens + L5/L1 elasticity ratio
     levels = ["Level 1\n(最易)", "Level 2", "Level 3", "Level 4", "Level 5\n(最难)"]
@@ -620,45 +658,47 @@ def plot_fig7_exp3_levels_humaneval(out_dir: Path, preview_dir: Path | None) -> 
     ax1.set_title("(a) MATH-500 五级难度自适应预算弹性分配")
     ax1.legend(loc="upper left", fontsize=8.0, frameon=True, framealpha=0.93)
 
-    # (b) HumanEval 164 real thinking early-stop pass@1 vs total token saving
-    caps = ["上限 256\n(停99.4%)", "上限 384\n(停95.1%)", "上限 512\n(停70.7%)", "上限 768\n(停30.5%)", "自然闭合\n(Full)"]
-    x2 = np.arange(len(caps))
-    tot_tok = [509.1, 623.3, 740.1, 862.7, 1207.5]
-    pass1 = [93.29, 93.90, 96.95, 94.51, 93.90]
-    saves = ["-57.8%", "-48.4%", "-38.7%", "-28.6%", "基线"]
+    # (b) DEER vs Our Dual-Gate Verification Overhead (ms/problem, log scale for crystal clarity!)
+    ds = ["GSM8K\n(简单)", "MATH-500\n(混合难度)", "AIME\n(竞赛难题)"]
+    x2 = np.arange(len(ds))
+    w2 = 0.34
+    deer_ms = [238.5, 625.3, 1687.3]
+    ours_ms = [27.0, 36.0, 26.4]
+    ratios = ["8.8× 更低", "17.4× 更低", "64.0× 更低"]
 
-    bars_h = ax2.bar(x2, tot_tok, width=0.52, color=C_BLUE, alpha=0.82, label="平均总生成词元数（左轴）", edgecolor="white")
-    for rect, v, sv in zip(bars_h, tot_tok, saves):
+    b_d = ax2.bar(x2 - w2 / 2, deer_ms, w2, color=C_CORAL, label="忠实 DEER（τ=0.95，批处理试答+回滚）", edgecolor="white")
+    b_o = ax2.bar(x2 + w2 / 2, ours_ms, w2, color=C_TEAL, label="本文双门控·单模型（只读 KV，零回滚）", edgecolor="white")
+
+    ax2.set_yscale("log")
+    for rect, v in zip(b_d, deer_ms):
         ax2.text(
             rect.get_x() + rect.get_width() / 2,
-            v * 0.48,
-            f"{v:.0f}\n({sv})",
+            v * 1.15,
+            f"{v:.0f} ms",
             ha="center",
-            va="center",
+            va="bottom",
+            fontsize=8.3,
+            color=C_CORAL,
+            fontweight="bold",
+        )
+    for rect, v, r in zip(b_o, ours_ms, ratios):
+        ax2.text(
+            rect.get_x() + rect.get_width() / 2,
+            v * 1.15,
+            f"{v:.1f} ms\n({r})",
+            ha="center",
+            va="bottom",
             fontsize=8.1,
-            color="white",
+            color=C_TEAL,
             fontweight="bold",
         )
 
-    ax2_r = ax2.twinx()
-    ax2_r.spines["top"].set_visible(False)
-    ax2_r.grid(False)
-    ax2_r.plot(x2, pass1, marker="o", lw=2.3, markersize=6.5, color=C_CORAL, label="真实代码单测 pass@1（右轴）")
-    ax2_r.axhline(93.90, color=C_CORAL, ls="--", lw=1.0, alpha=0.6)
-    for xi, p in zip(x2, pass1):
-        ax2_r.text(xi, p + 0.45, f"{p:.2f}%", ha="center", va="bottom", fontsize=8.3, color=C_CORAL, fontweight="bold")
-
     ax2.set_xticks(x2)
-    ax2.set_xticklabels(caps, fontsize=8.2)
-    ax2.set_ylabel("平均总生成词元数（思考+代码）", color=C_BLUE)
-    ax2.set_ylim(0, 1650)
-    ax2_r.set_ylabel("Python 单元测试 pass@1（%）", color=C_CORAL)
-    ax2_r.set_ylim(85.0, 100.0)
-    ax2.set_title("(b) HumanEval 164 题真实思考段早停代码单测")
-
-    h1, l1 = ax2.get_legend_handles_labels()
-    h2, l2 = ax2_r.get_legend_handles_labels()
-    ax2.legend(h1 + h2, l1 + l2, loc="upper left", fontsize=8.0, frameon=True, framealpha=0.93)
+    ax2.set_xticklabels(ds)
+    ax2.set_ylabel("单题主动核验额外耗时（ms，对数坐标）")
+    ax2.set_ylim(10, 8000)
+    ax2.set_title("(b) 主动核验耗时对比：DEER 试答 vs 本文只读探针")
+    ax2.legend(loc="upper left", fontsize=8.0, frameon=True, framealpha=0.95)
 
     fig.tight_layout(w_pad=2.0)
     save_fig(fig, out_dir / "ch5_fig7_exp3_levels_humaneval.pdf", preview_dir)
@@ -677,7 +717,7 @@ def main() -> None:
     plot_fig4_exp2_online_gdn_fallback(args.out_dir, args.preview_dir)
     plot_fig5_exp4_synergy(args.out_dir, args.preview_dir)
     plot_fig6_exp3_pareto(args.out_dir, args.preview_dir)
-    plot_fig7_exp3_levels_humaneval(args.out_dir, args.preview_dir)
+    plot_fig7_exp3_levels_overhead(args.out_dir, args.preview_dir)
     print(f"Generated 7 vector PDF figures in {args.out_dir}")
 
 
